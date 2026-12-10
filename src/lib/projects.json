@@ -21,6 +21,13 @@
     "image": ""
   },
   {
+    "title": "Jolly Learning Bangladesh",
+    "description": "Production Shopify storefront for Jolly Learning UK's local partner in Bangladesh: theme and Liquid customization, product setup, SEO and deployment. Takes orders by cash on delivery and workshop registrations by manual bKash/Nagad payment; the SSLCommerz checkout is built and waiting on a live merchant account.",
+    "link": "https://jollylearningbd.com",
+    "gitHubLink": "",
+    "image": "/jolly-learning-bangladesh.jpg"
+  },
+  {
     "title": "Moodle Patch Manager",
     "description": "Moodle plugins that apply, verify and roll back patches to third-party plugins on a production site: dry runs, pristine backups, audit history and a CLI-first workflow. The first pack fixes the Zoom plugin's duration-based grading. Designed, reviewed and tested by me; implementation AI-assisted.",
     "link": "",
@@ -28,11 +35,11 @@
     "image": ""
   },
   {
-    "title": "Jolly Learning Bangladesh",
-    "description": "Production Shopify storefront for Jolly Learning UK's local partner in Bangladesh: theme and Liquid customization, product setup, SEO and deployment. Takes orders by cash on delivery and workshop registrations by manual bKash/Nagad payment; the SSLCommerz checkout is built and waiting on a live merchant account.",
-    "link": "https://jollylearningbd.com",
-    "gitHubLink": "",
-    "image": "/jolly-learning-bangladesh.jpg"
+    "title": "Smooth Dashboard for Moodle",
+    "description": "Moodle dashboard block, built for Pedago Academy, that shows students their day across all courses: the next Zoom class, work due soon, course progress and leaderboard places. Teachers see their classes and grading; parents get a read-only view of their children's dashboards. Designed, reviewed and tested by me; implementation AI-assisted.",
+    "link": "",
+    "gitHubLink": "https://github.com/mezbaur2004/moodle-smooth_dashboard",
+    "image": ""
   },
   {
     "title": "Upstream fix for Moodle's Zoom plugin",
@@ -73,7 +80,7 @@
   },
   {
     "title": "Portfolio Website",
-    "description": "This site: a React and Vite single-page app with client-side routing, light and dark themes, and all content in static JSON files. The contact form sends mail through EmailJS, so there is no backend to run.",
+    "description": "This site: a Next.js app with every page prerendered as static HTML, light and dark themes, and all content in static JSON files. The contact form sends mail through EmailJS, so there is no backend to run.",
     "link": "https://mezbaur.vercel.app/",
     "gitHubLink": "https://github.com/mezbaur2004/portfolioFrontend",
     "image": "https://i.postimg.cc/QC2qBy59/Screenshot-2025-04-21-220657.png"
