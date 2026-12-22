@@ -1,49 +1,33 @@
 [
   {
     "title": "Shopify SSLCommerz Payment Middleware",
-    "description": "Node.js and TypeScript middleware on Express and MongoDB, linking Shopify to SSLCommerz via the Shopify Admin API. Verifies every payment with the gateway and records it as a manual-payment order, avoiding Shopify's third-party transaction fee. Deployed with the live store and tested end to end against the SSLCommerz sandbox, ready for a live merchant account.",
+    "summary": "Shopify's checkout can't call the Bangladeshi payment gateway SSLCommerz directly. I built and sandbox-tested the service between them, which marks an order paid only after the gateway confirms it.",
+    "description": "Node.js and TypeScript middleware on Express and MongoDB that connects Shopify to SSLCommerz through the Shopify Admin API. It checks every payment with the gateway, then records it as a manual payment, which avoids Shopify's third-party transaction fee. Deployed with the live store and tested end to end against the SSLCommerz sandbox, ready for a live merchant account.",
     "link": "",
     "gitHubLink": "https://github.com/mezbaur2004/shopify-sslcommerz-middleware",
     "figure": "paymentFlow"
   },
   {
     "title": "Zoom Attendance for Moodle",
-    "description": "Moodle plugin that turns the session data the Zoom plugin already stores into per-class attendance for students and teachers: interval-union time clipped to each class, rosters frozen when a class ends, logged corrections, PHPUnit/Behat tests and CI on Moodle 4.1–5.0. Designed, reviewed and tested by me; implementation AI-assisted.",
+    "summary": "Moodle's Zoom plugin logs who joined a meeting, not who attended the class. I built a plugin that turns those logs into attendance for each class; overlapping connections are counted once.",
+    "description": "Moodle plugin that turns the session data Moodle's Zoom plugin already stores into attendance for each class, for students and teachers. Only time inside the class counts, and overlapping connections are counted once. The list of expected students is fixed when a class ends, so later enrolment changes don't rewrite past attendance, and corrections are logged. Tested with PHPUnit and Behat on Moodle 4.1 to 5.0.",
+    "note": "Designed, reviewed and tested by me; implementation AI-assisted",
     "link": "",
     "gitHubLink": "https://github.com/mezbaur2004/moodle-local_zoomattendance",
     "figure": "attendance"
   },
   {
-    "title": "Moodle Leaderboard",
-    "description": "Moodle activity, built for Pedago Academy, that ranks students by points from grades they can already see, so it never reveals marks early: fewer points for late assignments, optional Zoom attendance points, group and anonymous modes, Moodle app support, and added automatically to every new course. Designed, reviewed and tested by me; implementation AI-assisted.",
+    "title": "Offline Event Check-in Terminal",
+    "summary": "A live school event needed fast entry without relying on the internet. I built a Windows app in C++ that checks QR codes from a USB scanner offline; it admitted 3,500+ attendees.",
+    "description": "C++ app for Windows that checks QR codes from a USB scanner against the event's code, fully offline. The whole screen turns green or red with a beep, so staff at the gate see the answer at a glance. The attendee count is saved after every admission, before the screen changes, so it survives a crash or restart. Used at a live school event to admit 3,500+ attendees.",
     "link": "",
-    "gitHubLink": "https://github.com/mezbaur2004/moodle-leaderboard",
-    "figure": "leaderboard"
-  },
-  {
-    "title": "Jolly Learning Bangladesh",
-    "description": "Production Shopify storefront for Jolly Learning UK's local partner in Bangladesh: theme and Liquid customization, product setup, SEO and deployment. Takes orders by cash on delivery and workshop registrations by manual bKash/Nagad payment; the SSLCommerz checkout is built and waiting on a live merchant account.",
-    "link": "https://jollylearningbd.com",
-    "gitHubLink": "",
-    "image": "/jolly-learning-bangladesh.jpg"
-  },
-  {
-    "title": "Moodle Patch Manager",
-    "description": "Moodle plugins that apply, verify and roll back patches to third-party plugins on a production site: dry runs, pristine backups, audit history and a CLI-first workflow. The first pack fixes the Zoom plugin's duration-based grading. Designed, reviewed and tested by me; implementation AI-assisted.",
-    "link": "",
-    "gitHubLink": "https://github.com/mezbaur2004/moodle-local-patchmanager",
-    "figure": "patchedFile"
-  },
-  {
-    "title": "Smooth Dashboard for Moodle",
-    "description": "Moodle dashboard block, built for Pedago Academy, that shows students their day across all courses: the next Zoom class, work due soon, course progress and leaderboard places. Teachers see their classes and grading; parents get a read-only view of their children's dashboards. Designed, reviewed and tested by me; implementation AI-assisted.",
-    "link": "",
-    "gitHubLink": "https://github.com/mezbaur2004/moodle-smooth_dashboard",
-    "image": "/projects/smooth-dashboard.webp"
+    "gitHubLink": "https://github.com/mezbaur2004/event-check-in-terminal-cpp",
+    "figure": "checkIn"
   },
   {
     "title": "Upstream fix for Moodle's Zoom plugin",
-    "description": "Reported that Moodle's Zoom plugin records attendance for recurring meetings but never grades it, and proposed a fix. After discussing it with the maintainer, I opened a focused PR that grades each occurrence; it passes CI and is in review.",
+    "summary": "Moodle's Zoom plugin records attendance for recurring meetings but never grades it. I reported it and opened a pull request that grades each class in the series; it is in review.",
+    "description": "I reported that Moodle's Zoom plugin records attendance for recurring meetings but never grades it, and proposed a fix. After discussing it with the maintainer, I opened a focused pull request that grades each class in the series. It passes the project's automated tests and is in review.",
     "link": "https://github.com/jrchamp/moodle-mod_zoom/pull/730",
     "linkLabel": "Pull request",
     "gitHubLink": "https://github.com/jrchamp/moodle-mod_zoom/issues/728",
@@ -51,29 +35,64 @@
     "figure": "occurrenceGrades"
   },
   {
+    "title": "Jolly Learning Bangladesh",
+    "summary": "Jolly Learning UK's partner in Bangladesh needed an online store. I built and launched it on Shopify, with cash on delivery for orders and bKash or Nagad for workshops.",
+    "description": "Production Shopify storefront for Jolly Learning UK's local partner in Bangladesh: theme and Liquid customization, product setup, SEO and deployment. Takes orders by cash on delivery and workshop registrations by manual bKash/Nagad payment; the SSLCommerz checkout is built and waiting on a live merchant account.",
+    "link": "https://jollylearningbd.com",
+    "gitHubLink": "",
+    "image": "/jolly-learning-bangladesh.jpg"
+  },
+  {
+    "title": "Moodle Leaderboard",
+    "description": "Moodle activity, built for Pedago Academy, that ranks students by points from grades they can already see, so it never reveals marks early. Late assignments earn fewer points, and Zoom attendance can earn points too. It has group and anonymous modes, works in the Moodle app, and is added to every new course automatically.",
+    "note": "Designed, reviewed and tested by me; implementation AI-assisted",
+    "link": "",
+    "gitHubLink": "https://github.com/mezbaur2004/moodle-leaderboard",
+    "figure": "leaderboard"
+  },
+  {
+    "title": "Moodle Patch Manager",
+    "description": "Moodle plugins that apply, check and undo small code fixes to third-party plugins on a production site. A fix can be tried first without changing anything, the original file is backed up before any change, and every step is logged. By default, fixes are applied from the server's command line, not the browser. The first set corrects how the Zoom plugin grades attendance by duration.",
+    "note": "Designed, reviewed and tested by me; implementation AI-assisted",
+    "link": "",
+    "gitHubLink": "https://github.com/mezbaur2004/moodle-local-patchmanager",
+    "figure": "patchedFile"
+  },
+  {
+    "title": "Smooth Dashboard for Moodle",
+    "description": "Moodle dashboard block, built for Pedago Academy, that shows students their day across all courses: the next Zoom class, work due soon, course progress and leaderboard places. Teachers see their classes and grading; parents get a read-only view of their children's dashboards.",
+    "note": "Designed, reviewed and tested by me; implementation AI-assisted",
+    "link": "",
+    "gitHubLink": "https://github.com/mezbaur2004/moodle-smooth_dashboard",
+    "image": "/projects/smooth-dashboard.webp"
+  },
+  {
     "title": "Fulkopi",
-    "description": "Full-stack MERN store with Google OAuth and JWT authentication, role-based access control, an admin dashboard, and SSLCommerz checkout on a Docker-ready Express backend.",
+    "description": "Full-stack MERN online store. Customers sign in with Google OAuth or an email and password and pay through SSLCommerz; admins manage the shop from their own dashboard. Sessions use JWT, and the Express backend comes with a Dockerfile.",
+    "note": "Hand-coded without AI",
     "link": "https://fulkopi-frontend.vercel.app/",
     "gitHubLink": "https://github.com/mezbaur2004/fulkopiBackend",
     "image": "/projects/fulkopi.webp"
   },
   {
     "title": "Inventory Management System",
-    "description": "REST API and React/Redux dashboard for products, purchases, sales, returns, and expenses. A purchase, sale or return and its line items are written and deleted in one MongoDB transaction.",
+    "description": "REST API and React/Redux dashboard for products, purchases, sales, returns, and expenses. A purchase, sale or return and its line items are written and deleted in one MongoDB transaction, so a failure never leaves half a record.",
+    "note": "Hand-coded without AI",
     "link": "https://inventory-frontend-mezbaur.vercel.app/",
     "gitHubLink": "https://github.com/mezbaur2004/inventoryBackend",
     "image": "/projects/inventory.webp"
   },
   {
-    "title": "Calisthenics-Guides (NextJS+TS+Tailwind)",
-    "description": "Calisthenics workout and routine guide built with Next.js 16, TypeScript, and Tailwind CSS. Exercise pages, routines, and progressions are driven by type-safe data models and server-side rendering.",
+    "title": "Calisthenics Guides",
+    "description": "Calisthenics workout and routine guide built with Next.js 16, TypeScript, and Tailwind CSS. Exercise pages, routines and progressions are all generated from typed data and rendered on the server.",
     "link": "https://calisthenics-guide-flame.vercel.app",
     "gitHubLink": "https://github.com/mezbaur2004/calisthenics-guide",
     "image": "/projects/calisthenics-guides.webp"
   },
   {
     "title": "Task Manager Website",
-    "description": "Task management web application on the MERN stack — React and Redux on the frontend, Express.js and MongoDB on the backend — with user login and task CRUD operations.",
+    "description": "Task manager on the MERN stack: React and Redux on the frontend, Express.js and MongoDB on the backend. Users sign in, create tasks, move them between new, in progress, completed and cancelled, and delete them.",
+    "note": "Hand-coded without AI",
     "link": "https://mezbaur-tskmngr.vercel.app/Login",
     "gitHubLink": "https://github.com/mezbaur2004/taskManagerBackend",
     "image": "/projects/task-manager.webp"

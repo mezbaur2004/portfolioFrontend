@@ -16,6 +16,13 @@
     text-wrap: pretty;
 }
 
+.project-note {
+    margin-top: 4px;
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+}
+
 .project-links {
     display: flex;
     flex-wrap: wrap;

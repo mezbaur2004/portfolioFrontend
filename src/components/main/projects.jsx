@@ -4,7 +4,7 @@ import projects from '../../lib/projects.json';
 import Icon from './icon.jsx';
 import Project from './project.jsx';
 
-const FEATURED = 4;
+const FEATURED = 5;
 
 const Projects = () => (
     <section id="projects" className="section">
@@ -13,7 +13,7 @@ const Projects = () => (
 
             <div className="project-rows">
                 {projects.slice(0, FEATURED).map((project) => (
-                    <Project key={project.title} project={project} />
+                    <Project key={project.title} project={project} brief />
                 ))}
             </div>
 

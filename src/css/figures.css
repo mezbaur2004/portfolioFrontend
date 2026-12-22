@@ -690,3 +690,144 @@
 .grades[data-fixed='true']:not([data-phase='armed']) .grades-mark > span {
     transform: translateY(-100%);
 }
+
+/* Check-in terminal: a console window, the same in both themes ------------ */
+.gate-scans {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gate-label {
+    margin-right: 4px;
+}
+
+.gate-screen {
+    --pass: #2f9a5b;
+    --stop: #c33f27;
+    display: grid;
+    flex: 1;
+    min-height: 264px;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: #0e1213;
+    color: #c5ccc9;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-variant-ligatures: none;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.gate-waiting,
+.gate-answer {
+    display: grid;
+    grid-area: 1 / 1;
+    align-content: center;
+    justify-items: center;
+    padding: 20px 12px;
+}
+
+.gate-count {
+    margin: 6px 0 22px;
+    color: #dcb253;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    white-space: pre;
+}
+
+.gate-waiting p:not(.gate-count, .gate-line),
+.gate-answer p {
+    text-transform: uppercase;
+}
+
+.gate-line {
+    color: #8b9693;
+}
+
+.gate-answer {
+    background: var(--pass);
+    color: #0b1012;
+}
+
+.is-rejected .gate-answer {
+    background: var(--stop);
+    color: #ffffff;
+}
+
+.gate-face {
+    margin: 0 0 12px;
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+}
+
+.gate-verdict {
+    font-size: clamp(1.25rem, 6cqi, 1.75rem);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Gone once the answer covers it */
+.gate[data-phase='rest'] .gate-screen:not(.is-waiting) .gate-waiting {
+    visibility: hidden;
+}
+
+/* The scanner types the code, then the answer fills the screen from the top,
+   the way a console repaints */
+.gate[data-phase='armed'] .gate-answer {
+    clip-path: inset(0 0 100%);
+}
+
+.gate[data-phase='playing'] .gate-typed {
+    animation: gate-typed 0.32s steps(12) 0.12s backwards;
+}
+
+.gate[data-phase='playing'] .gate-answer {
+    animation: gate-fill 0.2s steps(8) 0.56s backwards;
+}
+
+.gate[data-phase='playing'] .is-waiting .gate-waiting {
+    animation: gate-fill 0.32s steps(6) 0.2s backwards;
+}
+
+@keyframes gate-typed {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes gate-fill {
+    from {
+        clip-path: inset(0 0 100%);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@container (max-width: 440px) {
+    .gate .btn-small {
+        padding: 0 10px;
+        font-size: 0.9375rem;
+    }
+
+    .gate .figure-head {
+        gap: 8px;
+    }
+
+    .gate-label {
+        margin-right: 0;
+    }
+}
+
+@container (max-width: 275px) {
+    .gate-label {
+        display: none;
+    }
+}

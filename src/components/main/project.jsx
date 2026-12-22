@@ -7,8 +7,8 @@ import Icon from './icon.jsx';
 // One project: its text, and either a working figure (`figure`) or a
 // screenshot (`image`). Placed by the list around it: side by side on the
 // home page, stacked in the grid of all projects. `heading` is the title's
-// level on that page.
-const Project = ({ project, heading: Heading = 'h3' }) => {
+// level on that page; `brief` shows the short summary instead of the detail.
+const Project = ({ project, heading: Heading = 'h3', brief = false }) => {
     const tech = deriveTech(project);
     const Figure = figures[project.figure];
     const links = [
@@ -20,8 +20,9 @@ const Project = ({ project, heading: Heading = 'h3' }) => {
         <article className="project">
             <div>
                 <Heading className="project-title">{project.title}</Heading>
-                <p className="project-desc">{project.description}</p>
+                <p className="project-desc">{(brief && project.summary) || project.description}</p>
                 {tech.length > 0 && <p className="project-tech">{tech.join(', ')}</p>}
+                {project.note && <p className="project-note">{project.note}</p>}
 
                 {links.length > 0 && (
                     <p className="project-links">
