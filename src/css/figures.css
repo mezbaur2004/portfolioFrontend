@@ -396,15 +396,31 @@
     background: var(--blue);
 }
 
+/* The clock crosses the chart once, and the counted time fills in behind it */
 .attendance-now {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(var(--label) + (100% - var(--label)) * var(--at) / 100);
+    left: 100%;
     z-index: 1;
     width: 2px;
     margin-left: -1px;
     background: var(--ink);
+    animation: attendance-now var(--sweep) linear backwards;
+}
+
+@keyframes attendance-now {
+    from {
+        left: var(--label);
+    }
+}
+
+.attendance[data-phase='armed'] .is-counted .attendance-track {
+    clip-path: inset(0 100% 0 0);
+}
+
+.attendance[data-phase='playing'] .is-counted .attendance-track {
+    animation: draw-right var(--sweep) linear backwards;
 }
 
 @container (max-width: 440px) {
@@ -590,7 +606,7 @@
     overflow: hidden;
 }
 
-.patch[data-active='true'] .code-patch {
+.patch[data-active='true']:not([data-phase='armed']) .code-patch {
     grid-template-rows: 1fr;
 }
 
@@ -671,6 +687,6 @@
     font-weight: 400;
 }
 
-.grades[data-fixed='true'] .grades-mark > span {
+.grades[data-fixed='true']:not([data-phase='armed']) .grades-mark > span {
     transform: translateY(-100%);
 }

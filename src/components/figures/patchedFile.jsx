@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { usePlayOnce } from '../../others/motion.js';
 
 // Real code: the first patch in the pack (local_zoomcustom, 001-period-grading)
@@ -49,7 +49,7 @@ const PatchedFile = () => {
     const [task, setTask] = useState(null);
     const [touched, setTouched] = useState(false);
 
-    const run = useCallback((name) => {
+    const run = (name) => {
         clearTimeout(timer.current);
 
         const next = (step) => {
@@ -62,13 +62,7 @@ const PatchedFile = () => {
             setActive(name === 'apply');
         };
         next(0);
-    }, []);
-
-    // Starts as the untouched file and patches itself once on screen.
-    useEffect(() => {
-        if (phase === 'armed') setActive(false);
-        if (phase === 'playing') run('apply');
-    }, [phase, run]);
+    };
 
     useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -78,7 +72,7 @@ const PatchedFile = () => {
     };
 
     return (
-        <figure ref={ref} className="figure patch" data-active={active}>
+        <figure ref={ref} className="figure patch" data-phase={phase} data-active={active}>
             <div className="figure-head">
                 <p className="patch-file">get_meeting_reports.php</p>
                 <button

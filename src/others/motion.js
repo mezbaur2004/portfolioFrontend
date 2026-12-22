@@ -11,6 +11,10 @@ export const prefersReducedMotion = () => (
 //            figure is complete without JavaScript and with reduced motion.
 //   armed    still below the screen; CSS holds the starting state.
 //   playing  running, then back to rest after `duration` ms.
+//
+// The phase is for CSS only. What a figure says must not depend on it: a
+// screen reader, a search or a crawler reads the words before the animation
+// has run, and they have to be the finished ones.
 export const usePlayOnce = (duration) => {
     const ref = useRef(null);
     const timer = useRef(0);

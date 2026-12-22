@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { attendance } from '../../others/attendance.js';
 import { usePlayOnce } from '../../others/motion.js';
 
@@ -23,34 +23,8 @@ const DURATION = 1900;
 const percentOf = (time) => ((time - FROM) / (TO - FROM)) * 100;
 const span = ({ from, to }) => ({ left: `${percentOf(from)}%`, width: `${percentOf(to) - percentOf(from)}%` });
 
-// Runs from FROM to TO while the figure plays; otherwise the whole hour shows.
-const usePlayhead = (phase) => {
-    const [time, setTime] = useState(TO);
-
-    useEffect(() => {
-        if (phase !== 'playing') {
-            setTime(phase === 'armed' ? FROM : TO);
-            return undefined;
-        }
-
-        let frame = 0;
-        let begin = 0;
-        const tick = (now) => {
-            begin = begin || now;
-            const progress = Math.min(1, (now - begin) / DURATION);
-            setTime(FROM + progress * (TO - FROM));
-            if (progress < 1) frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(frame);
-    }, [phase]);
-
-    return time;
-};
-
 const AttendanceFigure = () => {
     const { ref, phase } = usePlayOnce(DURATION);
-    const now = usePlayhead(phase);
     const track = useRef(null);
     const drag = useRef(null);
     const [sessions, setSessions] = useState(example);
@@ -99,30 +73,23 @@ const AttendanceFigure = () => {
         move(index, next);
     };
 
-    // While playing, only the part of each connection that has already
-    // happened is counted. The bar grows smoothly, the text by whole minutes.
-    const countedUntil = (time) => attendance(
-        sessions
-            .map((session) => ({ ...session, to: Math.min(session.to, time) }))
-            .filter((session) => session.to > session.from),
-        CLASS_START,
-        CLASS_END,
-    );
-    const { counted } = countedUntil(now);
-    const { minutes, percent, status } = countedUntil(Math.floor(now));
+    const { counted, minutes, percent, status } = attendance(sessions, CLASS_START, CLASS_END);
     const tone = { Present: 'good', Partial: 'blue', Absent: 'warn' }[status];
 
     return (
-        <figure ref={ref} className="figure attendance" data-phase={phase}>
+        <figure
+            ref={ref}
+            className="figure attendance"
+            data-phase={phase}
+            style={{ '--sweep': `${DURATION}ms` }}
+        >
             <div className="attendance-chart">
                 <span className="attendance-window" style={{ '--from': percentOf(CLASS_START), '--to': percentOf(CLASS_END) }} aria-hidden="true">
                     <span>{clock(CLASS_START)}</span>
                     <span>Class</span>
                     <span>{clock(CLASS_END)}</span>
                 </span>
-                {phase === 'playing' && (
-                    <span className="attendance-now" style={{ '--at': percentOf(now) }} aria-hidden="true"></span>
-                )}
+                {phase === 'playing' && <span className="attendance-now" aria-hidden="true"></span>}
 
                 {sessions.map((session, index) => {
                     const length = session.to - session.from;

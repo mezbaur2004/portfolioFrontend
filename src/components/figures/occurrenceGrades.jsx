@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { usePlayOnce } from '../../others/motion.js';
 import Segmented from './segmented.jsx';
 
@@ -29,19 +29,13 @@ const OccurrenceGrades = () => {
     const [touched, setTouched] = useState(false);
     const fixed = version === 'after';
 
-    // Starts as the plugin behaves today and shows the fix once on screen.
-    useEffect(() => {
-        if (phase === 'armed') setVersion('before');
-        if (phase === 'playing') setVersion('after');
-    }, [phase]);
-
     const choose = (next) => {
         setTouched(true);
         setVersion(next);
     };
 
     return (
-        <figure ref={ref} className="figure grades" data-fixed={fixed}>
+        <figure ref={ref} className="figure grades" data-phase={phase} data-fixed={fixed}>
             <div className="figure-head">
                 <Segmented label="Version of the plugin" options={versions} value={version} onChange={choose} />
             </div>
