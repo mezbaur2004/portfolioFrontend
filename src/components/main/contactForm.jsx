@@ -1,17 +1,24 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import emailjs from 'emailjs-com';
 import Link from 'next/link';
 import profile from '../../lib/profile.json';
-import { externalProps } from '../../others/links.js';
-import SectionHeading from './sectionHeading.jsx';
+import { externalProps, readableUrl } from '../../others/links.js';
 
 const emptyForm = { name: '', email: '', message: '' };
+const linkedIn = profile.socials.find((social) => social.label === 'LinkedIn');
 
 const ContactForm = () => {
     const [formData, setFormData] = useState(emptyForm);
     const [status, setStatus] = useState('idle');
+    const sentHeading = useRef(null);
+
+    // The form is replaced when the message is sent, so take the keyboard and
+    // screen reader along instead of dropping them at the top of the page.
+    useEffect(() => {
+        if (status === 'sent') sentHeading.current.focus();
+    }, [status]);
 
     const handleChange = (event) => {
         setFormData({ ...formData, [event.target.name]: event.target.value });
@@ -42,111 +49,89 @@ const ContactForm = () => {
     };
 
     return (
-        <div className="container contact-form-wrap">
-            <div className="contact-form-grid">
-                <div className="contact-form-aside">
-                    <SectionHeading
-                        eyebrow="Contact"
-                        title="Send a message"
-                        sub="Fill in the form and it lands straight in my inbox."
-                    />
+        <div className="container message">
+            <div>
+                <h1 className="page-title">Send a message</h1>
+                <p className="section-sub">Fill in the form and it lands straight in my inbox.</p>
 
-                    <div className="contact-form-socials">
-                        {profile.socials.map((social) => (
-                            <a
-                                key={social.label}
-                                href={social.url}
-                                className="social-btn"
-                                {...externalProps(social.url)}
-                                aria-label={social.label}
-                            >
-                                <i className={social.icon} aria-hidden="true"></i>
+                <ul className="message-links">
+                    {profile.socials.map((social) => (
+                        <li key={social.label}>
+                            <span>{social.label}</span>
+                            <a className="link" href={social.url} {...externalProps(social.url)}>
+                                {social.display || readableUrl(social.url)}
                             </a>
-                        ))}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            {status === 'sent' ? (
+                <div className="message-panel message-sent">
+                    <img src={profile.photo} alt="" width="120" height="120" />
+                    <h2 ref={sentHeading} tabIndex={-1}>Message sent</h2>
+                    <p>Thanks for reaching out. I&apos;ll get back to you as soon as I can.</p>
+                    <div className="message-actions">
+                        <Link href="/" className="btn btn-primary">Back to the home page</Link>
+                        <button type="button" className="btn btn-quiet" onClick={() => setStatus('idle')}>
+                            Send another
+                        </button>
                     </div>
                 </div>
+            ) : (
+                <form onSubmit={handleSubmit} className="message-panel message-form">
+                    <div className="field">
+                        <label htmlFor="name">Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            autoComplete="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                <div className="card contact-form-card">
-                    {status === 'sent' ? (
-                        <div className="form-success">
-                            <span className="form-success-icon">
-                                <i className="fa-solid fa-check" aria-hidden="true"></i>
-                            </span>
-                            <h3>Message sent</h3>
-                            <p>Thanks for reaching out — I&apos;ll get back to you as soon as I can.</p>
-                            <div className="form-success-actions">
-                                <Link href="/" className="btn btn-primary">
-                                    Back to portfolio
-                                </Link>
-                                <button
-                                    type="button"
-                                    className="btn btn-ghost"
-                                    onClick={() => setStatus('idle')}
-                                >
-                                    Send another
-                                </button>
-                            </div>
-                        </div>
-                    ) : (
-                        <form onSubmit={handleSubmit} className="contact-form" noValidate={false}>
-                            <div className="field">
-                                <label htmlFor="name">Name</label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    placeholder="Your name"
-                                    required
-                                />
-                            </div>
+                    <div className="field">
+                        <label htmlFor="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autoComplete="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                            <div className="field">
-                                <label htmlFor="email">Email</label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    placeholder="you@example.com"
-                                    required
-                                />
-                            </div>
+                    <div className="field is-wide">
+                        <label htmlFor="message">Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="7"
+                            value={formData.message}
+                            onChange={handleChange}
+                            required
+                        ></textarea>
+                    </div>
 
-                            <div className="field">
-                                <label htmlFor="message">Message</label>
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    rows="6"
-                                    value={formData.message}
-                                    onChange={handleChange}
-                                    placeholder="What would you like to talk about?"
-                                    required
-                                ></textarea>
-                            </div>
+                    <div className="message-submit is-wide">
+                        <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+                            {status === 'sending' ? 'Sending…' : 'Send message'}
+                        </button>
 
-                            {status === 'error' && (
-                                <p className="form-error">
-                                    <i className="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                                    Something went wrong sending that. Please try again, or reach me on LinkedIn.
-                                </p>
-                            )}
-
-                            <button
-                                type="submit"
-                                className="btn btn-primary form-submit"
-                                disabled={status === 'sending'}
-                            >
-                                {status === 'sending' ? 'Sending…' : 'Send message'}
-                                <i className="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                            </button>
-                        </form>
-                    )}
-                </div>
-            </div>
+                        {status === 'error' && (
+                            <p className="form-error" role="alert">
+                                That didn&apos;t send. Please try again, or reach me on{' '}
+                                <a href={linkedIn.url} {...externalProps(linkedIn.url)}>LinkedIn</a>.
+                            </p>
+                        )}
+                    </div>
+                </form>
+            )}
         </div>
     );
 };

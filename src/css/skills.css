@@ -1,50 +1,31 @@
-.skills-grid {
+.skill-groups {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.skill-card {
-    display: flex;
-    flex-direction: column;
-    padding: var(--card-pad);
-}
-
-.skill-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    background: var(--surface-2);
-    color: var(--brand-ink);
-    font-size: 0.92rem;
+    gap: 36px 32px;
+    padding-top: 8px;
 }
 
 .skill-title {
-    margin: 16px 0 14px;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
 }
 
-@media (max-width: 980px) {
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .skills-grid > :last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-    }
+.skill-group ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    color: var(--ink-2);
+    line-height: 1.45;
 }
 
-@media (max-width: 680px) {
-    .skills-grid {
+@media (max-width: 640px) {
+    .skill-groups {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .skills-grid > :last-child:nth-child(odd) {
-        grid-column: auto;
+    /* Two short columns per group instead of one long list */
+    .skill-group ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 20px;
     }
 }

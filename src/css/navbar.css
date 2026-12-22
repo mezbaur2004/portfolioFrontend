@@ -2,219 +2,203 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid transparent;
-    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+    background: var(--bg);
 }
 
-.site-header.is-scrolled,
-.site-header.is-open,
-.site-header.is-page {
-    background: var(--header-bg);
-    border-bottom-color: var(--border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+/* Drawn separately from the bar so it can fade in without moving anything */
+.site-header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--line);
+    opacity: 0;
+    transition: opacity 0.2s var(--ease);
+}
+
+.site-header.is-scrolled::after,
+.site-header.is-open::after {
+    opacity: 1;
 }
 
 .site-header-inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    height: 64px;
+    gap: 32px;
+    height: var(--header-h);
 }
 
-/* Brand ------------------------------------------------------------------ */
 .brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: var(--text-strong);
-    font-size: 1rem;
+    margin-right: auto;
+    font-size: 1.25rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
 }
 
 .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--border-strong);
-    border-radius: 7px;
-    background: var(--surface);
-    color: var(--brand-ink);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    transition: border-color 0.15s var(--ease);
+    width: 30px;
+    height: 20px;
+    fill: none;
+    stroke-width: 2.6;
+    stroke-linecap: round;
 }
 
-.brand:hover .brand-mark {
-    border-color: var(--brand);
-}
-
-/* Desktop nav ------------------------------------------------------------ */
+/* Section links ---------------------------------------------------------- */
 .nav-desktop {
     display: flex;
-    align-items: center;
-    gap: 2px;
+    gap: 28px;
 }
 
 .nav-link {
+    position: relative;
+    padding: 10px 0;
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: color 0.16s var(--ease);
+}
+
+.nav-link:hover,
+.nav-link[aria-current] {
+    color: var(--ink);
+}
+
+/* The line leaves to the right and arrives from the left, so moving down the
+   page reads as one line passing along the links. */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    left: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--blue-ink);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.32s var(--ease-out);
+}
+
+.nav-link[aria-current]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.nav-cv {
     display: inline-flex;
     align-items: center;
-    height: 34px;
-    padding: 0 12px;
-    border-radius: var(--r-sm);
-    color: var(--text-2);
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
+    gap: 3px;
 }
 
-.nav-link:hover {
-    color: var(--text-strong);
-    background: var(--surface-2);
-}
-
-.nav-link.is-active {
-    color: var(--text-strong);
-}
-
-.nav-link:active {
-    transform: scale(0.97);
-    transition-duration: 0.06s;
+.nav-cv .icon {
+    width: 1em;
+    height: 1em;
 }
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
-/* Mobile toggle ---------------------------------------------------------- */
+/* Small screens ---------------------------------------------------------- */
 .nav-toggle {
     display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    width: 40px;
-    height: 40px;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
     padding: 0;
-    border: 1px solid var(--border-strong);
+    border: 0;
     border-radius: var(--r-md);
-    background: var(--surface);
+    background: none;
     cursor: pointer;
-    transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
-}
-
-.nav-toggle:hover {
-    background: var(--surface-2);
-}
-
-.nav-toggle:active {
-    transform: scale(0.95);
-    transition-duration: 0.06s;
 }
 
 .nav-toggle span {
-    display: block;
-    width: 16px;
-    height: 1.5px;
-    border-radius: 2px;
-    background: var(--text);
-    transition: transform 0.25s var(--ease);
+    position: absolute;
+    top: 21px;
+    left: 11px;
+    width: 22px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ink);
+    transform: translateY(var(--dy));
+    transition: transform 0.26s var(--ease-out);
 }
 
-.site-header.is-open .nav-toggle span:first-child {
-    transform: translateY(3.25px) rotate(45deg);
+.nav-toggle span:first-child {
+    --dy: -4px;
 }
 
-.site-header.is-open .nav-toggle span:last-child {
-    transform: translateY(-3.25px) rotate(-45deg);
+.nav-toggle span:last-child {
+    --dy: 4px;
 }
 
-/* Mobile panel ----------------------------------------------------------- */
+.is-open .nav-toggle span:first-child {
+    transform: rotate(45deg);
+}
+
+.is-open .nav-toggle span:last-child {
+    transform: rotate(-45deg);
+}
+
 .nav-mobile {
-    display: none;
-    border-top: 1px solid var(--border);
-    animation: nav-drop 0.2s var(--ease);
+    position: absolute;
+    inset: 100% 0 auto;
+    visibility: hidden;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.3s var(--ease-out), visibility 0s 0.3s;
+}
+
+.is-open .nav-mobile {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
 }
 
 .nav-mobile-inner {
-    display: flex;
-    flex-direction: column;
-    padding-top: 6px;
-    padding-bottom: 18px;
+    display: grid;
+    padding-top: 8px;
+    padding-bottom: 16px;
 }
 
 .nav-mobile-link {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    height: 50px;
-    border-bottom: 1px solid var(--border);
-    color: var(--text-2);
-    font-size: 1rem;
+    gap: 6px;
+    min-height: 52px;
+    color: var(--ink-2);
+    font-size: 1.25rem;
     font-weight: 500;
-    transition: color 0.15s var(--ease);
 }
 
-.nav-mobile-link i {
-    color: var(--text-3);
-    font-size: 0.72rem;
-    transition: transform 0.15s var(--ease);
+.nav-mobile-link + .nav-mobile-link {
+    border-top: 1px solid var(--line);
 }
 
 .nav-mobile-link:hover,
-.nav-mobile-link.is-active {
-    color: var(--text-strong);
-}
-
-.nav-mobile-link:hover i {
-    transform: translateX(2px);
-}
-
-.nav-mobile-cv {
-    margin-top: 16px;
-    width: 100%;
-}
-
-@keyframes nav-drop {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: none; }
-}
-
-/* The attribute has to beat the class rule below, or the panel stays open */
-.nav-mobile[hidden] {
-    display: none !important;
+.nav-mobile-link[aria-current] {
+    color: var(--ink);
 }
 
 @media (max-width: 900px) {
-    .nav-desktop,
-    .header-cv {
+    .nav-desktop {
         display: none;
     }
 
     .nav-toggle {
-        display: flex;
-    }
-
-    .nav-mobile:not([hidden]) {
         display: block;
-    }
-
-    .site-header-inner {
-        height: 60px;
     }
 }
 
-/* Subpage header on the narrowest phones: brand, theme toggle and the back
-   label don't fit on one line, so the back button keeps only its arrow. */
-@media (max-width: 400px) {
-    .topbar-back-label {
+@media (min-width: 901px) {
+    .nav-mobile {
         display: none;
     }
 }

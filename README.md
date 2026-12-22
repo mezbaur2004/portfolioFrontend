@@ -20,6 +20,14 @@ Next.js 16 · React 19 · plain CSS (light and dark themes) · EmailJS · Vercel
 | `src/lib/projects.json` | projects; the first four appear on the home page |
 | `src/lib/skills.json` | skills by group |
 
+A project shows one of two things next to its text:
+
+- `"image": "/projects/name.webp"`: a screenshot, 16:10, kept in `public/projects/`.
+- `"figure": "name"`: a small working drawing of what the project does, for projects with no
+  interface to photograph. The names are listed in `src/components/figures/index.js`.
+
+A project with neither shows its text alone.
+
 ## Running locally
 
 ```bash

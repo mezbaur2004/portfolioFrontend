@@ -1,102 +1,102 @@
 /* ==========================================================================
    Theme tokens
-   Dark is the base palette; [data-theme="light"] redefines the same roles.
-   Components reference roles only, never raw colours. The inline script in
-   index.html sets data-theme before first paint.
+   Light and dark give the same roles different values; components reference
+   roles only, never raw colours. The inline script in the root layout sets
+   data-theme before first paint, and without it the page is dark. Paper is
+   always light.
 
-   The palette is deliberately quiet: neutral surfaces with a faint cool cast,
-   and one blue used sparingly for links, focus and the primary action.
+   Neutrals are server-rack grey. Blue is the network cable: it is kept for
+   things that connect (links, the primary action, the cable drawings). The
+   wire colours are the T568B order of an Ethernet cable; the figures reuse
+   them, so the page never needs a colour from anywhere else.
    ========================================================================== */
-:root,
-:root[data-theme='dark'] {
-    --bg: #131924;
-    --surface: #19202d;
-    --surface-2: #202837;
-    --header-bg: rgba(19, 25, 36, 0.82);
+:root {
+    --bg: #e8ebe7;
+    --surface: #f4f6f3;
+    --surface-2: #dbe0da;
 
-    --border: #29313f;
-    --border-strong: #374051;
+    --line: #ccd2cb;
+    --line-strong: #97a198;
+    --field-line: #7d887f;
 
-    --text: #e6e9ef;
-    --text-strong: #f5f7fa;
-    --text-2: #a4acbb;
-    --text-3: #8892a3;
+    --ink: #14191a;
+    --ink-2: #434b4c;
+    --ink-3: #586161;
 
-    /* #2563eb, not a lighter blue: white button text on it clears AA */
-    --brand: #2563eb;
-    --brand-hover: #1d4ed8;
-    --brand-ink: #6ea8fe;
-    --brand-soft: rgba(59, 130, 246, 0.1);
-    --on-brand: #ffffff;
+    --blue: #1d55d8;
+    --blue-hover: #1746b8;
+    --blue-light: #5d8bf2;
+    --blue-ink: #1a4bc2;
+    --on-blue: #ffffff;
 
-    --field-bg: #161c28;
-    --focus-ring: rgba(59, 130, 246, 0.35);
-    --danger-bg: rgba(248, 113, 113, 0.08);
-    --danger-line: rgba(248, 113, 113, 0.28);
-    --danger-ink: #fca5a5;
-    --selection-bg: rgba(59, 130, 246, 0.35);
-    --selection-ink: #ffffff;
+    --good: #1c6e3e;
+    --warn: #a63c12;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 12px 28px -16px rgba(0, 0, 0, 0.55);
+    --wire-orange: #d0620f;
+    --wire-green: #2b9457;
+    --wire-blue: #2f6be4;
+    --wire-brown: #8a5a37;
+    --wire-white: #fcfdfb;
+    --wire-edge: #a4ada4;
+    --pin: #c4952f;
 
-    /* Motion & ambient layer */
-    --accent-a: #60a5fa;
-    --accent-b: #2dd4bf;
-    --live: #34d399;
-    --live-ring: rgba(52, 211, 153, 0.18);
-    --trace: rgba(125, 178, 255, 0.17);
-    --pulse: #2dd4bf;
-    --grid-line: rgba(125, 178, 255, 0.1);
-    --glow-a: rgba(37, 99, 235, 0.26);
-    --glow-b: rgba(45, 212, 191, 0.12);
+    /* Patch panel and plug in the contact section */
+    --panel-face: #c3cac2;
+    --socket: #2b3234;
+    --light-on: #1fa35a;
+    --plug-back: #eef1ed;
+    --plug-edge: #7f8a81;
 
-    color-scheme: dark;
-}
-
-:root[data-theme='light'] {
-    --bg: #eef1f5;
-    --surface: #f8f9fb;
-    --surface-2: #e6eaf0;
-    --header-bg: rgba(238, 241, 245, 0.85);
-
-    --border: #d7dde5;
-    --border-strong: #c2cad5;
-
-    --text: #0e1116;
-    --text-strong: #05070a;
-    --text-2: #444b59;
-    --text-3: #576070;
-
-    --brand: #2563eb;
-    --brand-hover: #1d4fd0;
-    --brand-ink: #1d4ed8;
-    --brand-soft: rgba(37, 99, 235, 0.07);
-    --on-brand: #ffffff;
-
-    --field-bg: #fbfcfd;
-    --focus-ring: rgba(37, 99, 235, 0.25);
-    --danger-bg: rgba(220, 38, 38, 0.06);
-    --danger-line: rgba(220, 38, 38, 0.22);
-    --danger-ink: #b91c1c;
-    --selection-bg: rgba(37, 99, 235, 0.16);
-    --selection-ink: #0e1116;
-
-    --shadow-sm: 0 1px 2px rgba(15, 20, 30, 0.06);
-    --shadow-md: 0 12px 28px -18px rgba(15, 20, 30, 0.26);
-
-    /* Motion & ambient layer */
-    --accent-a: #1d4ed8;
-    --accent-b: #0f766e;
-    --live: #047857;
-    --live-ring: rgba(4, 120, 87, 0.16);
-    --trace: rgba(37, 99, 235, 0.16);
-    --pulse: #0d9488;
-    --grid-line: rgba(37, 99, 235, 0.11);
-    --glow-a: rgba(37, 99, 235, 0.12);
-    --glow-b: rgba(13, 148, 136, 0.08);
+    --focus-ring: rgba(29, 85, 216, 0.25);
+    --selection: rgba(29, 85, 216, 0.2);
 
     color-scheme: light;
+}
+
+@media screen {
+    :root:not([data-theme='light']) {
+        --bg: #1b2022;
+        --surface: #242b2d;
+        --surface-2: #2f373a;
+
+        --line: #384143;
+        --line-strong: #5b6669;
+        --field-line: #76837f;
+
+        --ink: #eef1ee;
+        --ink-2: #b6bebd;
+        --ink-3: #98a2a1;
+
+        /* The button blue stays darker than the link blue: white text on it
+           clears AA, and the link blue clears AA on every surface. */
+        --blue: #2f6bf0;
+        --blue-hover: #255bd6;
+        --blue-light: #86a9ff;
+        --blue-ink: #8fb2ff;
+        --on-blue: #ffffff;
+
+        --good: #6fcf97;
+        --warn: #f5a071;
+
+        --wire-orange: #f0893c;
+        --wire-green: #45b574;
+        --wire-blue: #5a8ffa;
+        --wire-brown: #b17d55;
+        --wire-white: #e9ece8;
+        --wire-edge: #14181a;
+        --pin: #dcb253;
+
+        --panel-face: #3a4347;
+        --socket: #0c1011;
+        --light-on: #58d68d;
+        --plug-back: #2b3336;
+        --plug-edge: #8d999b;
+
+        --focus-ring: rgba(134, 169, 255, 0.35);
+        --selection: rgba(90, 143, 250, 0.4);
+
+        color-scheme: dark;
+    }
 }
 
 /* ==========================================================================
@@ -105,17 +105,26 @@
 :root {
     --r-sm: 6px;
     --r-md: 8px;
-    --r-lg: 12px;
-    --r-full: 999px;
+    --r-lg: 14px;
 
-    --container: 1080px;
-    --gutter: 24px;
-    --card-pad: clamp(22px, 2.6vw, 28px);
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --container: 1200px;
+    --gutter: 32px;
+    --header-h: 72px;
+    --section-gap: clamp(72px, 9vw, 128px);
+
+    --ease: cubic-bezier(0.2, 0, 0, 1);
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-    --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: var(--font-suse), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: var(--font-suse-mono);
+}
+
+@media (max-width: 640px) {
+    :root {
+        --gutter: 20px;
+        --header-h: 60px;
+    }
 }
 
 /* ==========================================================================
@@ -129,27 +138,26 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: calc(var(--header-h) + 8px);
     -webkit-text-size-adjust: 100%;
 }
 
 body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
-    font-feature-settings: 'ss01', 'cv11';
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    overflow-x: clip;
 }
 
-img {
-    max-width: 100%;
+img,
+svg {
     display: block;
+    max-width: 100%;
 }
 
 a {
@@ -157,27 +165,55 @@ a {
     text-decoration: none;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+p,
+figure {
     margin: 0;
-    color: var(--text-strong);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
 }
 
-p {
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+ul,
+ol {
     margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
 }
 
 :focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
+    outline: 2px solid var(--blue-ink);
+    outline-offset: 3px;
     border-radius: 4px;
 }
 
 ::selection {
-    background: var(--selection-bg);
-    color: var(--selection-ink);
+    background: var(--selection);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* ==========================================================================
@@ -191,326 +227,183 @@ p {
 }
 
 .section {
-    position: relative;
-    padding: clamp(64px, 8vw, 104px) 0;
+    padding-top: var(--section-gap);
 }
 
-/* Hairline between stacked sections, aligned to the content column */
-.section + .section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(100% - 2 * var(--gutter), var(--container) - 2 * var(--gutter));
-    height: 1px;
-    background: var(--border);
-}
-
-/* ==========================================================================
-   Section headings
-   ========================================================================== */
-.section-head {
-    margin-bottom: clamp(32px, 4vw, 48px);
-    max-width: 640px;
-}
-
-.section-head.is-centered {
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--brand-ink);
-}
-
-.eyebrow::before {
-    content: '';
-    width: 20px;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.7s var(--ease-out) 0.1s;
-}
-
-/* Section headings: the rule draws in, then title and sub-line rise after */
-.heading-reveal .eyebrow,
-.heading-reveal .section-title,
-.heading-reveal .section-sub {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-}
-
-.heading-reveal .section-title {
-    transition-delay: 0.08s;
-}
-
-.heading-reveal .section-sub {
-    transition-delay: 0.16s;
-}
-
-.heading-reveal.is-visible .eyebrow,
-.heading-reveal.is-visible .section-title,
-.heading-reveal.is-visible .section-sub {
-    opacity: 1;
-    transform: none;
-}
-
-.heading-reveal.is-visible .eyebrow::before {
-    transform: scaleX(1);
+/* Heading on the left, content on the right. Experience, skills and about
+   share it, so their text starts on the same line all the way down. */
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 24px 48px;
+    align-items: start;
 }
 
 .section-title {
-    font-size: clamp(1.6rem, 2.6vw, 2rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+    letter-spacing: -0.028em;
 }
 
 .section-sub {
-    margin-top: 10px;
-    color: var(--text-2);
-    font-size: 1rem;
-    line-height: 1.65;
+    margin-top: 12px;
+    max-width: 34em;
+    color: var(--ink-2);
+}
+
+/* The heading keeps the reader company down a long column */
+.split > .section-title {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+}
+
+@media (max-width: 900px) {
+    .split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .split > .section-title {
+        position: static;
+    }
 }
 
 /* ==========================================================================
-   Buttons — flat, solid, no glow
+   Links & buttons
    ========================================================================== */
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--blue-ink);
+    font-weight: 500;
+    text-decoration: underline 1.5px transparent;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 0.18s var(--ease);
+}
+
+.link:hover {
+    text-decoration-color: currentColor;
+}
+
+.icon {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.22s var(--ease-out);
+}
+
+/* Arrows lean the way they point */
+:is(.link, .btn):hover .icon-arrow-right {
+    transform: translateX(3px);
+}
+
+:is(.link, .btn, .nav-link, .nav-mobile-link):hover .icon-arrow-up-right {
+    transform: translate(2px, -2px);
+}
+
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    height: 40px;
-    padding: 0 16px;
-    border: 1px solid transparent;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1.5px solid transparent;
     border-radius: var(--r-md);
     font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: 1.0625rem;
+    font-weight: 600;
     line-height: 1;
-    cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease),
-                color 0.15s var(--ease), transform 0.15s var(--ease);
-}
-
-.btn i {
-    font-size: 0.85em;
+    cursor: pointer;
+    transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease),
+                transform 0.16s var(--ease);
 }
 
 .btn:active {
     transform: scale(0.98);
-    transition-duration: 0.06s;
+    transition-duration: 0.05s;
 }
 
 .btn-primary {
-    background: var(--brand);
-    color: var(--on-brand);
+    background: var(--blue);
+    color: var(--on-blue);
 }
 
 .btn-primary:hover {
-    background: var(--brand-hover);
+    background: var(--blue-hover);
 }
 
-.btn-ghost {
-    background: var(--surface);
-    border-color: var(--border-strong);
-    color: var(--text);
+.btn-quiet {
+    border-color: var(--line-strong);
+    background: transparent;
+    color: var(--ink);
 }
 
-.btn-ghost:hover {
-    background: var(--surface-2);
-    border-color: var(--border-strong);
-}
-
-.btn-sm {
-    height: 34px;
-    padding: 0 12px;
-    font-size: 0.84rem;
+.btn-quiet:hover {
+    border-color: var(--ink-3);
 }
 
 /* ==========================================================================
-   Cards & tags
+   Theme and page changes
+   Changing theme fades the page as one picture, instead of every element
+   fading its own colours at its own speed. Changing page fades the content
+   (the .page transition in components/main/page.jsx) under a header that
+   stays where it is.
    ========================================================================== */
-.card {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
-}
-
-.chip {
-    display: inline-flex;
-    align-items: center;
-    height: 24px;
-    padding: 0 8px;
-    border: 1px solid var(--border);
-    border-radius: var(--r-sm);
-    background: var(--surface-2);
-    color: var(--text-2);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1;
-    white-space: nowrap;
-}
-
-.chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* ==========================================================================
-   Motion primitives
-   ========================================================================== */
-
-/* Load-time entrance, staggered by --step (set inline per element) */
-.rise {
-    opacity: 0;
-    animation: rise 0.7s var(--ease-out) forwards;
-    animation-delay: calc(var(--step, 0) * 90ms + 80ms);
-}
-
-@keyframes rise {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
-}
-
-/* Ambient backdrop (hero, contact): faint glows and circuit traces
-   entering from both edges, with an occasional data pulse running along
-   them. Fades out towards the top and bottom of the section. */
-.backdrop {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
+::view-transition {
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 82%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 82%, transparent);
 }
 
-/* Each circuit hugs one edge and fades out towards the centre, so it never
-   sits under the text at full strength. The right one is the same drawing
-   turned through 180°, so its traces enter from the right edge. */
-.circuit {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: min(600px, max(46%, 230px));
-    height: 100%;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    -webkit-mask-image: linear-gradient(to right, #000 35%, transparent);
-    mask-image: linear-gradient(to right, #000 35%, transparent);
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.26s;
+    animation-timing-function: ease-out;
 }
 
-.circuit-right {
-    left: auto;
-    right: 0;
-    transform: rotate(180deg);
+.site-header {
+    view-transition-name: site-header;
 }
 
-.circuit-traces {
-    stroke: var(--trace);
-    stroke-width: 1;
+:root[data-theme-fading] .site-header {
+    view-transition-name: none;
 }
 
-.circuit-vias circle {
-    fill: var(--bg);
-    stroke: var(--trace);
-    stroke-width: 1;
+::view-transition-group(site-header) {
+    z-index: 100;
+    animation: none;
 }
 
-/* A short dash runs from the edge to the via, then waits off the end of
-   the trace for most of the cycle. pathLength="100" on each path makes
-   these numbers independent of how long the trace is. */
-.circuit-pulses path {
-    stroke: var(--pulse);
-    stroke-width: 1.5;
-    stroke-dasharray: 7 193;
-    stroke-dashoffset: 7;
-    opacity: 0.8;
-    animation: pulse-run var(--run, 9s) ease-in-out var(--wait, 0s) infinite;
+::view-transition-old(site-header) {
+    display: none;
 }
 
-@keyframes pulse-run {
-    0% { stroke-dashoffset: 7; }
-    45%, 100% { stroke-dashoffset: -100; }
+::view-transition-new(site-header) {
+    animation: none;
 }
 
-.backdrop-glow {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(64px);
+::view-transition-old(.page) {
+    animation: 0.12s ease-in both fade-out;
 }
 
-.backdrop-glow-a {
-    width: 480px;
-    height: 480px;
-    top: -170px;
-    left: -140px;
-    background: radial-gradient(circle, var(--glow-a), transparent 70%);
-    animation: glow-a 30s ease-in-out infinite alternate;
+::view-transition-new(.page) {
+    animation: 0.24s ease-out 0.08s both fade-in;
 }
 
-.backdrop-glow-b {
-    width: 400px;
-    height: 400px;
-    top: 8%;
-    right: -140px;
-    background: radial-gradient(circle, var(--glow-b), transparent 70%);
-    animation: glow-b 36s ease-in-out infinite alternate;
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
 }
 
-.backdrop.is-contact .backdrop-glow-a {
-    top: auto;
-    bottom: -200px;
-    left: 4%;
-}
-
-.backdrop.is-contact .backdrop-glow-b {
-    top: -160px;
-    right: 6%;
-}
-
-@keyframes glow-a {
-    to { transform: translate3d(60px, 40px, 0) scale(1.08); }
-}
-
-@keyframes glow-b {
-    to { transform: translate3d(-50px, 30px, 0) scale(1.06); }
-}
-
-/* ==========================================================================
-   Scroll reveal — a short fade and settle, nothing more
-   ========================================================================== */
-.reveal {
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-    transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal.is-visible {
-    opacity: 1;
-    transform: none;
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -522,35 +415,15 @@ p {
     *::before,
     *::after {
         animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
     }
 
-    .reveal,
-    .rise,
-    .heading-reveal .eyebrow,
-    .heading-reveal .section-title,
-    .heading-reveal .section-sub {
-        opacity: 1;
-        transform: none;
-    }
-
-    .eyebrow::before {
-        transform: none;
-    }
-
-    /* the ambient layer stays, but holds still: no glow drift, no pulses */
-    .backdrop-glow {
+    ::view-transition-old(*),
+    ::view-transition-new(*),
+    ::view-transition-group(*) {
         animation: none !important;
-    }
-
-    .circuit-pulses {
-        display: none;
-    }
-}
-
-@media (max-width: 640px) {
-    :root {
-        --gutter: 20px;
     }
 }

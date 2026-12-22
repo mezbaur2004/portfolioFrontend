@@ -1,209 +1,116 @@
-/* Grid --------------------------------------------------------------------
-   grid-auto-rows: 1fr makes every row the same height, so every card is
-   identical regardless of how long its text is. */
-.projects-grid {
+.project-title {
+    font-size: 1.625rem;
+    line-height: 1.2;
+}
+
+.project-desc {
+    margin-top: 14px;
+    color: var(--ink-2);
+    text-wrap: pretty;
+}
+
+.project-tech {
+    margin-top: 14px;
+    color: var(--ink-3);
+    font-size: 1rem;
+    text-wrap: pretty;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-top: 18px;
+}
+
+.project-links .link {
+    gap: 3px;
+}
+
+.project-visual {
+    min-width: 0;
+}
+
+.project-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Home page: text on the left, figure on the right ----------------------- */
+.project-rows {
+    margin-top: 40px;
+}
+
+.project-rows .project {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 16px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px 56px;
+    align-items: center;
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+}
+
+.project-rows .project:last-child {
+    border-bottom: 1px solid var(--line);
 }
 
 .projects-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 36px;
+    margin-top: 40px;
 }
 
-/* Card --------------------------------------------------------------------
-   Tags and actions sit on the bottom edge and the flexible space goes above
-   them, so every card in a row lines up whatever the length of its copy. */
-.project-card {
-    display: flex;
-    flex-direction: column;
+/* All projects: two columns. Both cards of a row share its two tracks, so
+   figures and titles line up whatever their height. ---------------------- */
+.page-head {
+    padding-top: clamp(40px, 5vw, 72px);
+    padding-bottom: clamp(28px, 3vw, 40px);
+}
+
+.page-title {
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+}
+
+.project-grid .project {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 24px;
+    margin-bottom: 72px;
+}
+
+.project-grid .project-visual {
+    display: grid;
+    order: -1;
+}
+
+.project-grid .project-image {
     height: 100%;
-    overflow: hidden;
+    min-height: 0;
 }
 
-/* The reveal fade keeps its stagger; the hover lift uses `translate` so it
-   never waits on that delay. */
-.project-card.reveal {
-    transition:
-        opacity 0.5s var(--ease) var(--reveal-delay, 0ms),
-        transform 0.5s var(--ease) var(--reveal-delay, 0ms),
-        translate 0.3s var(--ease),
-        border-color 0.2s var(--ease),
-        box-shadow 0.3s var(--ease);
-}
-
-.project-card:hover {
-    translate: 0 -3px;
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-md);
-}
-
-.project-media {
-    position: relative;
-    overflow: hidden;
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--border);
-}
-
-.project-img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top center;
-    transition: transform 0.5s var(--ease);
-}
-
-.project-card:hover img.project-img {
-    transform: scale(1.025);
-}
-
-/* Blueprint tile ------------------------------------------------------------
-   Stand-in for work with no interface to screenshot: a drafting grid and
-   the repository path. Same media box, so card heights still match. */
-.blueprint {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    place-items: center;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse 70% 60% at 50% 50%, var(--brand-soft), transparent 75%),
-        var(--surface-2);
-}
-
-.blueprint-grid {
-    position: absolute;
-    inset: 0;
-    /* 40px major lines over a fainter 8px minor grid */
-    --minor: color-mix(in srgb, var(--grid-line) 45%, transparent);
-    background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(var(--minor) 1px, transparent 1px),
-        linear-gradient(90deg, var(--minor) 1px, transparent 1px);
-    background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
-    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 85%);
-    mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 85%);
-}
-
-.blueprint-content {
-    position: relative;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    max-width: 100%;
-    padding: 0 36px;
-}
-
-.blueprint-icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--r-md);
-    background: var(--surface);
-    color: var(--brand-ink);
-    font-size: 1rem;
-    box-shadow: var(--shadow-sm);
-}
-
-.blueprint-repo {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    /* text-2, not text-3: the tile's centre glow would take text-3 under AA */
-    color: var(--text-2);
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    letter-spacing: 0.01em;
-}
-
-.project-body {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 20px;
-}
-
-.project-title {
-    font-size: 1.02rem;
-    font-weight: 600;
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* Not clamped: these descriptions carry status details (sandbox-tested,
-   in review) that must not be cut off. The min-height keeps short copy from
-   pulling the tags up; equal rows come from the grid. */
-.project-desc {
-    margin-top: 8px;
-    color: var(--text-2);
-    font-size: 0.92rem;
-    line-height: 1.7;
-    min-height: calc(4 * 1.7em);
-}
-
-/* auto pushes tags + actions onto the bottom edge of every card */
-.project-tech {
-    margin-top: auto;
-    padding-top: 16px;
-}
-
-.project-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-}
-
-/* No tags on a card? The actions still sit on the bottom edge. */
-.project-body > .project-actions:not(.project-tech + .project-actions) {
-    margin-top: auto;
-}
-
-/* One card per row: nothing sits beside a card to line up with, so each
-   takes its natural height instead of the tallest card's. */
 @media (max-width: 900px) {
-    .projects-grid {
+    .project-rows .project {
         grid-template-columns: minmax(0, 1fr);
-        grid-auto-rows: auto;
+        padding: 40px 0 48px;
     }
 
-    .project-desc {
-        min-height: 0;
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .project-title {
-        display: block;
-        overflow: visible;
-    }
-}
-
-@media (max-width: 560px) {
-    .project-body {
-        padding: 18px;
-    }
-
-    .project-actions .btn {
-        flex: 1 1 auto;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .project-card:hover {
-        translate: none;
+    .project-grid .project {
+        margin-bottom: 56px;
     }
 }

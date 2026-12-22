@@ -1,48 +1,31 @@
-'use client';
-
 import React from 'react';
 import experiences from '../../lib/experience.json';
-import SectionHeading from './sectionHeading.jsx';
-import useReveal from '../../others/useReveal.js';
 
-const Professional = () => {
-    const [ref, visible] = useReveal();
+const Professional = () => (
+    <section id="experience" className="section">
+        <div className="container split">
+            <h2 className="section-title">Experience</h2>
 
-    return (
-        <section id="experience" className="section experience-section" ref={ref}>
-            <div className="container">
-                <SectionHeading
-                    eyebrow="Career"
-                    title="Professional Experience"
-                    sub="Roles where I build, maintain and support production systems."
-                />
+            <ol className="jobs">
+                {experiences.map((experience) => (
+                    <li key={`${experience.role} ${experience.company}`} className="job">
+                        <div className="job-head">
+                            <h3 className="job-role">{experience.role}</h3>
+                            <p className="job-period">{experience.period}</p>
+                        </div>
+                        <p className="job-company">{experience.company}</p>
+                        <p className="job-summary">{experience.description}</p>
 
-                <ol className="timeline">
-                    {experiences.map((experience, index) => (
-                        <li
-                            key={`${experience.role} ${experience.company}`}
-                            className={`timeline-item reveal ${visible ? 'is-visible' : ''}`}
-                            style={{ '--reveal-delay': `${index * 100}ms` }}
-                        >
-                            <p className="timeline-period">{experience.period}</p>
-
-                            <div className="timeline-body">
-                                <h3 className="timeline-role">{experience.role}</h3>
-                                <p className="timeline-company">{experience.company}</p>
-                                <p className="timeline-summary">{experience.description}</p>
-
-                                <ul className="timeline-list">
-                                    {experience.highlights.map((highlight, position) => (
-                                        <li key={position}>{highlight}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </li>
-                    ))}
-                </ol>
-            </div>
-        </section>
-    );
-};
+                        <ul className="job-list">
+                            {experience.highlights.map((highlight) => (
+                                <li key={highlight}>{highlight}</li>
+                            ))}
+                        </ul>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </section>
+);
 
 export default Professional;
