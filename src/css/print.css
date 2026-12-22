@@ -1,0 +1,117 @@
+/* On paper and in saved PDFs: the words, the photos and the addresses. The
+   figures and the contact cable are made to be used, so they stay on screen. */
+@media print {
+    @page {
+        margin: 16mm;
+    }
+
+    :root {
+        --gutter: 0px;
+        --section-gap: 44px;
+        font-size: 87.5%;
+    }
+
+    .site-header,
+    .site-footer,
+    .hero-actions,
+    .project-visual:has(.figure),
+    .projects-more,
+    .contact-intro .section-sub,
+    .contact-intro .btn,
+    .contact-cable,
+    .wire-signal,
+    .ports::before,
+    .port::before,
+    .port::after,
+    .link .icon,
+    .port-link .icon {
+        display: none;
+    }
+
+    /* Plain blocks, because pages don't break well inside a grid */
+    .split,
+    .contact,
+    .project-rows .project,
+    .project-grid,
+    .project-grid .project {
+        display: block;
+    }
+
+    .section-title,
+    .page-title,
+    .job-head {
+        break-after: avoid;
+    }
+
+    .loom,
+    .project,
+    .job-list li,
+    .skill-groups,
+    .ports {
+        break-inside: avoid;
+    }
+
+    /* Browsers leave backgrounds out; these are part of the drawing */
+    .loom::before,
+    .loom-label::before,
+    .job-list li::before {
+        print-color-adjust: exact;
+    }
+
+    .hero,
+    .page-head {
+        padding-top: 0;
+    }
+
+    .hero-headline {
+        font-size: 2.5rem;
+    }
+
+    .project-rows {
+        margin-top: 20px;
+    }
+
+    .project-rows .project {
+        padding: 24px 0;
+    }
+
+    .project-grid .project {
+        margin-bottom: 36px;
+    }
+
+    .project-links .link {
+        gap: 0;
+    }
+
+    .project-links .link::after {
+        content: ': ' attr(href);
+        white-space: pre;
+    }
+
+    .project-visual {
+        max-width: 380px;
+        margin-top: 20px;
+    }
+
+    .job + .job {
+        margin-top: 28px;
+        padding-top: 28px;
+    }
+
+    .section-title + .jobs,
+    .section-title + .skill-groups,
+    .section-title + .about-text,
+    .ports {
+        margin-top: 16px;
+    }
+
+    .ports {
+        margin-left: 0;
+        padding-left: 0;
+    }
+
+    .port-link {
+        min-height: 0;
+        padding: 8px 0;
+    }
+}

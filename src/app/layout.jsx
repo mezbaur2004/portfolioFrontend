@@ -16,6 +16,7 @@ import '../css/contact.css';
 import '../css/contact-form.css';
 import '../css/footer.css';
 import '../css/notFound.css';
+import '../css/print.css';
 
 import Footer from '../components/main/footer.jsx';
 import Navbar from '../components/main/navbar.jsx';
