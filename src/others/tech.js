@@ -34,6 +34,8 @@ const VOCABULARY = [
     'GitHub Actions',
     'Nginx',
     'EmailJS',
+    'C++',
+    'Windows',
     'REST API',
 ];
 

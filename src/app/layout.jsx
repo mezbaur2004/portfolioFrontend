@@ -20,11 +20,12 @@ import '../css/print.css';
 
 import Footer from '../components/main/footer.jsx';
 import Navbar from '../components/main/navbar.jsx';
+import { SITE_URL } from '../others/site.js';
 
 // Downloaded at build time and served from this site, so text never waits on
-// another host. The mono face only appears in one figure, so it isn't
-// preloaded. It names its own fallbacks because Next has no metrics for it to
-// make one from.
+// another host. The mono face only appears inside two figures, below the first
+// screen, so it isn't preloaded. It names its own fallbacks because Next has no
+// metrics for it to make one from.
 const sans = SUSE({ subsets: ['latin'], display: 'swap', variable: '--font-suse' });
 const mono = SUSE_Mono({
     subsets: ['latin'],
@@ -37,7 +38,7 @@ const mono = SUSE_Mono({
 const name = 'Mezbaur Are Rafi';
 
 export const metadata = {
-    metadataBase: new URL('https://mezbaur.vercel.app'),
+    metadataBase: new URL(SITE_URL),
     title: { default: `${name} — Software Engineer`, template: `%s — ${name}` },
     description: 'Software engineer working on production web applications, Learning Management Systems and eCommerce platforms — full-stack JavaScript, REST APIs, integrations and Linux infrastructure.',
     // No title here, so a shared link carries the title of its own page

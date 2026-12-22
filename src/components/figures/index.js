@@ -1,4 +1,5 @@
 import AttendanceFigure from './attendanceFigure.jsx';
+import CheckInTerminal from './checkInTerminal.jsx';
 import LeaderboardFigure from './leaderboardFigure.jsx';
 import OccurrenceGrades from './occurrenceGrades.jsx';
 import PatchedFile from './patchedFile.jsx';
@@ -8,6 +9,7 @@ import PaymentFlow from './paymentFlow.jsx';
 // is the `figure` value of the project in src/lib/projects.json.
 const figures = {
     attendance: AttendanceFigure,
+    checkIn: CheckInTerminal,
     leaderboard: LeaderboardFigure,
     occurrenceGrades: OccurrenceGrades,
     patchedFile: PatchedFile,

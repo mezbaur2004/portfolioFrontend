@@ -6,11 +6,12 @@
     "period": "January 2026 – Present",
     "description": "In-house software engineer working on the Linux servers, backend integrations and production websites, including the Moodle LMS.",
     "highlights": [
-      "Run the Linux VPS infrastructure: deployments, Nginx, PHP-FPM, SSL/TLS, backups, and monitoring.",
-      "Build Node.js integrations for payments, authentication, and automation.",
-      "Administer the production Moodle LMS and maintain the WordPress/WooCommerce site, from plugin evaluation and feature work to production debugging through logs and SQL.",
-      "Developed and launched the Jolly Learning Bangladesh Shopify store: store setup, Liquid theme customization, product configuration, and SEO.",
-      "Authored 20+ technical documents, including SOPs, server architecture, deployment guides, and disaster recovery plans."
+      "Launched the Jolly Learning Bangladesh store on Shopify, now live and taking orders: store setup, Liquid theme customization, product configuration, and SEO.",
+      "Designed a student dashboard and a course leaderboard for the academy's Moodle LMS.",
+      "Keep the production sites online on the Linux servers I run: deployments, Nginx, PHP-FPM, SSL/TLS, backups, and monitoring.",
+      "Look after the Moodle LMS and the WordPress/WooCommerce site in production, from plugin evaluation and feature work to debugging through logs and SQL.",
+      "Documented the systems in 20+ technical documents, including SOPs, server architecture, deployment guides, and disaster recovery plans.",
+      "Build Node.js integrations for payments, authentication, and automation."
     ]
   },
   {

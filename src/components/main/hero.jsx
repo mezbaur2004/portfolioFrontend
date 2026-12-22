@@ -4,6 +4,7 @@ import profile from '../../lib/profile.json';
 import experience from '../../lib/experience.json';
 import { externalProps } from '../../others/links.js';
 import { WIRES, wirePath } from '../../others/cable.js';
+import Icon from './icon.jsx';
 
 // The current role, if any, under the name: "Software Engineer at Pedago
 // Academy, Dhaka". Comes from experience.json, so it updates with the data; an
@@ -54,7 +55,14 @@ const Hero = () => (
         <div className="container">
             <div className="hero-grid">
                 <div className="hero-byline">
-                    <img src={profile.photo} alt="" width="52" height="52" fetchPriority="low" className="hero-photo" />
+                    <img
+                        src={profile.photo}
+                        alt={profile.name}
+                        width="52"
+                        height="52"
+                        fetchPriority="low"
+                        className="hero-photo"
+                    />
                     <div>
                         <h1 className="hero-name">{profile.name}</h1>
                         <p className="hero-role">{role}</p>
@@ -69,6 +77,19 @@ const Hero = () => (
                 <span className="hero-cable" aria-hidden="true"></span>
 
                 <p className="hero-intro">{profile.intro}</p>
+
+                <ul className="hero-proof">
+                    {profile.proof.map(({ text, url }) => (
+                        <li key={text}>
+                            {url ? (
+                                <a className="link" href={url} {...externalProps(url)}>
+                                    {text}
+                                    <Icon name="arrow-up-right" />
+                                </a>
+                            ) : text}
+                        </li>
+                    ))}
+                </ul>
 
                 <div className="hero-actions">
                     <div className="hero-buttons">

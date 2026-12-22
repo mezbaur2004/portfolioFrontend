@@ -45,6 +45,7 @@
 
     .loom,
     .project,
+    .education,
     .job-list li,
     .skill-groups,
     .ports {
@@ -54,6 +55,7 @@
     /* Browsers leave backgrounds out; these are part of the drawing */
     .loom::before,
     .loom-label::before,
+    .hero-proof li::before,
     .job-list li::before {
         print-color-adjust: exact;
     }
@@ -101,6 +103,7 @@
     .section-title + .jobs,
     .section-title + .skill-groups,
     .section-title + .about-text,
+    .education > ul,
     .ports {
         margin-top: 16px;
     }

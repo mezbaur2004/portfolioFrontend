@@ -19,7 +19,8 @@ const links = [
     { id: 'contact', label: 'Contact' },
 ];
 
-const sectionIds = links.map((link) => link.id);
+// 'top' is the hero: no link is marked while it is what you see.
+const sectionIds = ['top', ...links.map((link) => link.id)];
 
 // The link each of the other pages belongs to
 const pages = { '/all-projects': 'projects', '/contact': 'contact' };
@@ -37,7 +38,7 @@ const Navbar = () => {
     const [open, setOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const menuButton = useRef(null);
-    const section = useActiveSection(isHome ? sectionIds : []);
+    const [section, follow] = useActiveSection(isHome ? sectionIds : []);
     const active = isHome ? section : pages[pathname];
 
     useEffect(() => {
@@ -73,7 +74,10 @@ const Navbar = () => {
             href={isHome ? `#${link.id}` : `/#${link.id}`}
             className={className}
             aria-current={active === link.id ? (isHome ? 'location' : 'page') : undefined}
-            onClick={() => setOpen(false)}
+            onClick={() => {
+                setOpen(false);
+                follow(link.id);
+            }}
         >
             {link.label}
         </Link>
