@@ -7,6 +7,11 @@ import { externalProps, readableUrl } from '../../others/links.js';
 import ContactCable from './contactCable.jsx';
 import Icon from './icon.jsx';
 
+// Where an address may break on a narrow screen: after @ and /
+const breakable = (address) => address.split(/(?<=[@/])/).map((part) => (
+    <React.Fragment key={part}>{part}<wbr /></React.Fragment>
+));
+
 const Contact = () => {
     const [active, setActive] = useState(0);
     const [linked, setLinked] = useState(null);
@@ -34,7 +39,7 @@ const Contact = () => {
                                     {...externalProps(social.url)}
                                 >
                                     <span className="port-label">{social.label}</span>
-                                    <span className="port-address">{social.display || readableUrl(social.url)}</span>
+                                    <span className="port-address">{breakable(social.display || readableUrl(social.url))}</span>
                                     <Icon name="arrow-up-right" />
                                 </a>
                             </li>

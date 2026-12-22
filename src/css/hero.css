@@ -56,6 +56,13 @@
     letter-spacing: -0.03em;
 }
 
+/* Wide enough for the last line to rest on the cable in one piece */
+@media (min-width: 600px) {
+    .hero-headline {
+        font-size: min(4rem, 8.7cqi);
+    }
+}
+
 .hero-cable,
 .loom::before {
     height: var(--cable);
@@ -85,6 +92,39 @@
     margin-top: 32px;
     color: var(--ink-2);
     font-size: 1.1875rem;
+}
+
+/* One line where it fits. Each item brings the dot before it, and the dots at
+   the start of a line fall outside the clipped edge. */
+.hero-proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 0;
+    margin: 18px 0 0 -18px;
+    clip-path: inset(-6px -6px -6px 12px);
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+}
+
+.hero-proof li {
+    position: relative;
+    padding-left: 18px;
+}
+
+.hero-proof li::before {
+    content: '';
+    position: absolute;
+    top: calc(0.8em - 1.5px);
+    left: 7.5px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.hero-proof .link {
+    gap: 3px;
+    font-weight: 400;
 }
 
 .hero-actions {
@@ -290,6 +330,7 @@
             'headline .' auto
             'cable loom' auto
             'intro .' auto
+            'proof .' auto
             'actions .' auto
             / minmax(0, 1fr) var(--loom);
     }
@@ -319,6 +360,10 @@
     .hero-intro {
         grid-area: intro;
         margin-top: 44px;
+    }
+
+    .hero-proof {
+        grid-area: proof;
     }
 
     .hero-actions {

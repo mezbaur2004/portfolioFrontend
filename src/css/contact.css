@@ -186,6 +186,15 @@
         font-size: 1rem;
     }
 
+    .port::after {
+        left: 12px;
+    }
+
+    .port-link {
+        padding-right: 0;
+        padding-left: 30px;
+    }
+
     .port-link .icon {
         display: none;
     }
