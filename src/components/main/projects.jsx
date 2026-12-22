@@ -1,47 +1,29 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import projects from '../../lib/projects.json';
-import ProjectCard from './projectCard.jsx';
-import SectionHeading from './sectionHeading.jsx';
-import useReveal from '../../others/useReveal.js';
+import Icon from './icon.jsx';
+import Project from './project.jsx';
 
-const Projects = () => {
-    const [ref, visible] = useReveal();
+const FEATURED = 4;
 
-    const featured = projects.slice(0, 4);
+const Projects = () => (
+    <section id="projects" className="section">
+        <div className="container">
+            <h2 className="section-title">Projects</h2>
 
-    return (
-        <section id="projects" className="section projects-section" ref={ref}>
-            <div className="container">
-                <SectionHeading
-                    eyebrow="Work"
-                    title="Featured Projects"
-                    sub="Applications and platforms I have built, integrated and deployed."
-                />
-
-                <div className="projects-grid">
-                    {featured.map((project, index) => (
-                        <ProjectCard
-                            key={project.title}
-                            project={project}
-                            delay={(index % 2) * 80}
-                            visible={visible}
-                        />
-                    ))}
-                </div>
-
-                {projects.length > 4 && (
-                    <div className="projects-more">
-                        <Link href="/all-projects" className="btn btn-ghost">
-                            View all {projects.length} projects <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </Link>
-                    </div>
-                )}
+            <div className="project-rows">
+                {projects.slice(0, FEATURED).map((project) => (
+                    <Project key={project.title} project={project} />
+                ))}
             </div>
-        </section>
-    );
-};
+
+            {projects.length > FEATURED && (
+                <Link href="/all-projects" className="btn btn-quiet projects-more">
+                    All {projects.length} projects <Icon name="arrow-right" />
+                </Link>
+            )}
+        </div>
+    </section>
+);
 
 export default Projects;

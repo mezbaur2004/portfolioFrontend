@@ -1,0 +1,32 @@
+.missing {
+    padding-top: clamp(56px, 9vw, 120px);
+    padding-bottom: clamp(24px, 6vw, 80px);
+}
+
+.missing .btn {
+    margin-top: 28px;
+}
+
+/* Runs in from the left edge of the screen and stops short */
+.missing-cable {
+    display: flex;
+    align-items: center;
+    width: min(46vw, 480px);
+    margin-bottom: clamp(36px, 5vw, 56px);
+    margin-left: calc(50% - 50vw);
+    animation: draw-right 0.9s var(--ease-in-out) 0.1s backwards;
+}
+
+.missing-cable::before {
+    content: '';
+    flex: 1;
+    height: 12px;
+    background: linear-gradient(var(--blue-light) 0 27%, var(--blue) 27%);
+}
+
+.missing-cable svg {
+    flex: none;
+    margin-left: -1px;
+    overflow: visible;
+    fill: none;
+}

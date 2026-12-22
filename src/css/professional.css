@@ -1,80 +1,57 @@
-/* Résumé-style list: dates in a narrow left column, the role and its detail
-   on the right, hairlines between entries. */
-.timeline {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+.job + .job {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
 }
 
-.timeline-item {
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 32px;
-    padding: 32px 0;
-    border-top: 1px solid var(--border);
+.job-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 24px;
 }
 
-.timeline-item:last-child {
-    border-bottom: 1px solid var(--border);
+.job-role {
+    font-size: 1.625rem;
+    line-height: 1.2;
 }
 
-.timeline-period {
-    padding-top: 3px;
-    color: var(--text-3);
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    line-height: 1.6;
+.job-period {
+    color: var(--ink-3);
 }
 
-.timeline-role {
-    font-size: 1.15rem;
-    font-weight: 600;
-}
-
-.timeline-company {
+.job-company {
     margin-top: 4px;
-    color: var(--brand-ink);
-    font-size: 0.95rem;
     font-weight: 500;
 }
 
-.timeline-summary {
-    margin-top: 14px;
-    color: var(--text-2);
-    font-size: 0.98rem;
-    line-height: 1.75;
+.job-summary {
+    margin-top: 16px;
+    color: var(--ink-2);
+    text-wrap: pretty;
 }
 
-.timeline-list {
+.job-list {
     display: grid;
     gap: 10px;
-    margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
+    margin-top: 20px;
+    color: var(--ink-2);
 }
 
-.timeline-list li {
+.job-list li {
     position: relative;
-    padding-left: 20px;
-    color: var(--text-2);
-    font-size: 0.95rem;
-    line-height: 1.7;
+    padding-left: 22px;
+    text-wrap: pretty;
 }
 
-.timeline-list li::before {
+.job-list li::before {
     content: '';
     position: absolute;
-    left: 2px;
-    top: 0.82em;
-    width: 8px;
-    height: 1px;
-    background: var(--text-3);
-}
-
-@media (max-width: 720px) {
-    .timeline-item {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 8px;
-        padding: 26px 0;
-    }
+    top: 0.68em;
+    left: 0;
+    width: 10px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--ink-3);
 }

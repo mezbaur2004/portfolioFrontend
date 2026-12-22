@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { prefersReducedMotion } from './motion.js';
 
 export const THEME_OPTIONS = ['light', 'dark', 'system'];
 
 const STORAGE_KEY = 'theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
-const THEME_COLOR = { dark: '#131924', light: '#eef1f5' };
+// --bg of each theme, for the browser's own interface
+const THEME_COLOR = { dark: '#1b2022', light: '#e8ebe7' };
 
 const readPreference = () => {
     try {
@@ -17,6 +20,25 @@ const readPreference = () => {
 };
 
 const systemPrefersDark = () => window.matchMedia(DARK_QUERY).matches;
+
+const resolve = (preference, prefersDark) => {
+    if (preference === 'system') return prefersDark ? 'dark' : 'light';
+    return preference;
+};
+
+// Fades the whole page from one theme to the other at once, where the browser
+// can (see "Theme and page changes" in global.css).
+const fadeTheme = (update) => {
+    if (!document.startViewTransition || prefersReducedMotion()) {
+        update();
+        return;
+    }
+
+    const root = document.documentElement;
+    const done = () => root.removeAttribute('data-theme-fading');
+    root.setAttribute('data-theme-fading', '');
+    document.startViewTransition(() => flushSync(update)).finished.then(done, done);
+};
 
 // Owns the three-way preference (light / dark / system) and reflects the
 // resolved theme onto <html data-theme>, which is what the CSS keys off.
@@ -51,10 +73,10 @@ const useTheme = () => {
         };
     }, []);
 
-    const resolved = preference === null ? null
-        : preference === 'system' ? (prefersDark ? 'dark' : 'light') : preference;
+    const resolved = resolve(preference, prefersDark);
 
-    useEffect(() => {
+    // Before paint, so a fade captures the new theme and not the old one twice
+    useLayoutEffect(() => {
         if (!resolved) return;
 
         const root = document.documentElement;
@@ -79,7 +101,12 @@ const useTheme = () => {
 
     const setPreference = useCallback((next) => {
         if (!THEME_OPTIONS.includes(next)) return;
-        setStoredPreference(next);
+
+        const update = () => setStoredPreference(next);
+        const current = document.documentElement.getAttribute('data-theme');
+        if (resolve(next, systemPrefersDark()) === current) update();
+        else fadeTheme(update);
+
         try {
             localStorage.setItem(STORAGE_KEY, next);
         } catch {

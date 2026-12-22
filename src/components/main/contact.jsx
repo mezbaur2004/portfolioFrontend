@@ -1,51 +1,45 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import profile from '../../lib/profile.json';
-import Backdrop from './backdrop.jsx';
 import { externalProps, readableUrl } from '../../others/links.js';
-import SectionHeading from './sectionHeading.jsx';
-import useReveal from '../../others/useReveal.js';
+import ContactCable from './contactCable.jsx';
+import Icon from './icon.jsx';
 
 const Contact = () => {
-    const [ref, visible] = useReveal();
+    const [active, setActive] = useState(0);
+    const [linked, setLinked] = useState(null);
 
     return (
-        <section id="contact" className="section contact-section" ref={ref}>
-            <Backdrop variant="is-contact" />
+        <section id="contact" className="section">
             <div className="container">
-                <div className={`contact-card reveal ${visible ? 'is-visible' : ''}`}>
+                <div className="contact">
                     <div className="contact-intro">
-                        <SectionHeading
-                            eyebrow="Contact"
-                            title="Get in Touch"
-                            sub="Send a message through the form, or reach me on any of these."
-                        />
-                        <Link href="/contact" className="btn btn-primary">
-                            Send a message <i className="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                        </Link>
+                        <h2 className="section-title">Get in touch</h2>
+                        <p className="section-sub">Send a message through the form, or reach me on any of these.</p>
+                        <Link href="/contact" className="btn btn-primary">Send a message</Link>
                     </div>
 
-                    <div className="contact-links">
-                        {profile.socials.map((social) => (
-                            <a
-                                key={social.label}
-                                href={social.url}
-                                className="contact-link"
-                                {...externalProps(social.url)}
-                            >
-                                <span className="contact-link-icon">
-                                    <i className={social.icon} aria-hidden="true"></i>
-                                </span>
-                                <span className="contact-link-text">
-                                    <span className="contact-link-label">{social.label}</span>
-                                    <span className="contact-link-url">{social.display || readableUrl(social.url)}</span>
-                                </span>
-                                <i className="fa-solid fa-arrow-up-right-from-square contact-link-go" aria-hidden="true"></i>
-                            </a>
+                    <ContactCable active={active} onLink={setLinked} />
+
+                    <ul className="ports">
+                        {profile.socials.map((social, index) => (
+                            <li key={social.label} className={`port ${linked === index ? 'is-linked' : ''}`}>
+                                <a
+                                    href={social.url}
+                                    className="port-link"
+                                    onPointerEnter={() => setActive(index)}
+                                    onFocus={() => setActive(index)}
+                                    {...externalProps(social.url)}
+                                >
+                                    <span className="port-label">{social.label}</span>
+                                    <span className="port-address">{social.display || readableUrl(social.url)}</span>
+                                    <Icon name="arrow-up-right" />
+                                </a>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
             </div>
         </section>

@@ -1,0 +1,676 @@
+/* Working figures for projects without an interface to screenshot. They share
+   a frame: controls at the top, the drawing, one line of result below. */
+.figure {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 20px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+}
+
+.figure-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 20px;
+}
+
+.figure-foot {
+    margin-top: auto;
+    padding-top: 18px;
+    color: var(--ink-2);
+    font-size: 1rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.figure-foot strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.figure-foot .is-good {
+    color: var(--good);
+}
+
+.figure-foot .is-warn {
+    color: var(--warn);
+}
+
+.figure-foot .is-blue {
+    color: var(--blue-ink);
+}
+
+/* Controls --------------------------------------------------------------- */
+.segmented {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--count), 1fr);
+    padding: 3px;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+}
+
+.segmented::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / var(--count));
+    border-radius: 5px;
+    background: var(--surface);
+    transform: translateX(calc(var(--at) * 100%));
+    transition: transform 0.28s var(--ease-out);
+}
+
+.segmented button {
+    position: relative;
+    min-height: 32px;
+    padding: 4px 14px;
+    border: 0;
+    border-radius: 5px;
+    background: none;
+    color: var(--ink-3);
+    font-size: 1rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.18s var(--ease);
+}
+
+.segmented button:hover,
+.segmented button[aria-pressed='true'] {
+    color: var(--ink);
+}
+
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.switch::before {
+    content: '';
+    flex: none;
+    width: 38px;
+    height: 22px;
+    border-radius: 11px;
+    background: radial-gradient(circle at 11px 50%, var(--surface) 7.5px, transparent 8px) var(--ink-3);
+    transition: background-position 0.22s var(--ease-out), background-color 0.22s var(--ease);
+}
+
+.switch[aria-checked='true']::before {
+    background-color: var(--blue);
+    background-position: 16px 0;
+}
+
+.btn-small {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 1rem;
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Payment flow: a sequence diagram. The middleware is drawn as the cable
+   between the other two. */
+.flow-lanes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.flow-steps {
+    position: relative;
+    padding: 4px 0 12px;
+}
+
+.flow-steps::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(100% / 6 - 1px);
+    border: solid var(--line-strong);
+    border-width: 0 2px;
+    opacity: 0.6;
+}
+
+.flow-steps::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 5px);
+    width: 10px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--blue-light) 0 27%, var(--blue) 27%);
+}
+
+.flow-step {
+    --colour: var(--ink-2);
+    position: relative;
+    height: 40px;
+}
+
+.flow-step.is-good {
+    --colour: var(--good);
+}
+
+.flow-step.is-warn {
+    --colour: var(--warn);
+}
+
+.flow-label,
+.flow-arrow {
+    position: absolute;
+    left: calc((var(--lane) * 2 + 1) * 100% / 6);
+    width: calc(100% / 3);
+}
+
+.flow-label {
+    bottom: 11px;
+    padding: 0 8px;
+    font-size: 0.9375rem;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.flow-step:is(.is-good, .is-warn) .flow-label {
+    color: var(--colour);
+    font-weight: 600;
+}
+
+.flow-arrow {
+    bottom: 0;
+    height: 10px;
+    border: solid transparent;
+    border-width: 0 10px;
+    background: linear-gradient(var(--colour), var(--colour)) center / 100% 2px no-repeat content-box;
+    background-clip: padding-box;
+}
+
+/* Arrowheads */
+.flow-step[data-dir='right'] .flow-arrow::after,
+.flow-step[data-dir='left'] .flow-arrow::before,
+.flow-arrow.is-both::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 9px;
+    height: 10px;
+    background: var(--colour);
+}
+
+.flow-step[data-dir='right'] .flow-arrow::after {
+    right: -2px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.flow-step[data-dir='left'] .flow-arrow::before,
+.flow-arrow.is-both::before {
+    left: -2px;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+/* Each step leaves its sender and arrives, then the next one starts */
+.flow[data-phase='armed'] .flow-label {
+    opacity: 0.25;
+}
+
+.flow[data-phase='armed'] .flow-arrow {
+    visibility: hidden;
+}
+
+.flow[data-phase='playing'] .flow-label {
+    animation: flow-label 0.25s linear calc(var(--i) * var(--step)) backwards;
+}
+
+.flow[data-phase='playing'] .flow-arrow {
+    animation: flow-arrow-right 0.36s var(--ease-in-out) calc(var(--i) * var(--step) + 40ms) backwards;
+}
+
+.flow[data-phase='playing'] .flow-step[data-dir='left'] .flow-arrow {
+    animation-name: flow-arrow-left;
+}
+
+.flow[data-phase='playing'] .figure-foot {
+    animation: figure-foot 0.4s linear calc(6 * var(--step)) backwards;
+}
+
+@keyframes flow-label {
+    from {
+        opacity: 0.25;
+    }
+}
+
+@keyframes flow-arrow-right {
+    from {
+        clip-path: inset(0 100% 0 -4px);
+    }
+
+    to {
+        clip-path: inset(0 -4px);
+    }
+}
+
+@keyframes flow-arrow-left {
+    from {
+        clip-path: inset(0 -4px 0 100%);
+    }
+
+    to {
+        clip-path: inset(0 -4px);
+    }
+}
+
+@keyframes figure-foot {
+    from {
+        opacity: 0;
+    }
+}
+
+@container (max-width: 440px) {
+    .flow-lanes {
+        font-size: 0.9375rem;
+    }
+
+    .flow-step {
+        height: 52px;
+    }
+
+    .flow-label {
+        padding: 0 9px;
+        font-size: 0.875rem;
+    }
+
+    .segmented button {
+        padding: 4px;
+        font-size: 0.875rem;
+    }
+}
+
+/* Attendance ------------------------------------------------------------- */
+.attendance-chart {
+    --label: 82px;
+    position: relative;
+    display: grid;
+    flex: 1;
+    align-content: space-evenly;
+    gap: 10px;
+    padding: 38px 0 12px;
+}
+
+.attendance-window {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--label) + (100% - var(--label)) * var(--from) / 100);
+    right: calc((100% - var(--label)) * (100 - var(--to)) / 100);
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    color: var(--ink-3);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+.attendance-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+    align-items: center;
+    font-size: 1rem;
+}
+
+.attendance-track {
+    position: relative;
+    height: 38px;
+}
+
+/* Inside the class the bar is tinted, outside it is only hatched */
+.attendance-session {
+    --tint: color-mix(in srgb, var(--blue-light) 48%, var(--surface));
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: var(--r-sm);
+    box-shadow: inset 0 0 0 1.5px var(--wire-blue);
+    background:
+        linear-gradient(90deg, transparent var(--in), var(--tint) var(--in) var(--out), transparent var(--out)),
+        repeating-linear-gradient(-45deg, var(--tint) 0 2px, var(--surface) 2px 6px);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.attendance-session:active {
+    cursor: grabbing;
+}
+
+.attendance-times {
+    position: absolute;
+    top: 0;
+    left: calc(var(--to) * 1% + 10px);
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 38px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.attendance-times.is-before {
+    right: calc(100% - var(--from) * 1% + 10px);
+    left: auto;
+}
+
+.attendance-row.is-counted {
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.attendance-counted {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: var(--r-sm);
+    background: var(--blue);
+}
+
+.attendance-now {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--label) + (100% - var(--label)) * var(--at) / 100);
+    z-index: 1;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--ink);
+}
+
+@container (max-width: 440px) {
+    .attendance-chart {
+        --label: 68px;
+    }
+
+    .attendance-row {
+        font-size: 0.9375rem;
+    }
+
+    .attendance-times {
+        font-size: 0.875rem;
+    }
+
+    .attendance-window {
+        padding: 7px 6px;
+    }
+}
+
+/* Leaderboard ------------------------------------------------------------ */
+.board-key {
+    display: flex;
+    gap: 16px;
+    color: var(--ink-2);
+    font-size: 1rem;
+}
+
+.board-key span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.board-key span::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.board :is(.is-quiz, .is-quiz::before) {
+    --bar: var(--blue);
+}
+
+.board :is(.is-essay, .is-essay::before) {
+    --bar: var(--wire-orange);
+}
+
+.board-key span::before,
+.board-bar span {
+    background: var(--bar);
+}
+
+.board-rows {
+    --row: 56px;
+    position: relative;
+    height: calc(var(--rows) * var(--row));
+}
+
+.board-row {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    grid-template-columns: 20px 90px 1fr 32px;
+    align-items: center;
+    gap: 14px;
+    height: calc(var(--row) - 4px);
+    padding: 0 14px;
+    border-radius: var(--r-md);
+    transform: translateY(calc(var(--place) * var(--row)));
+    transition: transform 0.6s var(--ease-out);
+}
+
+.board-row.is-you {
+    z-index: 1;
+    background: var(--surface-2);
+    font-weight: 600;
+}
+
+.board-rank,
+.board-points {
+    font-variant-numeric: tabular-nums;
+}
+
+.board-rank {
+    color: var(--ink-3);
+}
+
+.board-points {
+    font-weight: 600;
+    text-align: right;
+}
+
+.board-bar {
+    display: flex;
+    gap: 2px;
+    height: 18px;
+}
+
+.board-bar span {
+    border-radius: 3px;
+    transition: width 0.6s var(--ease-out);
+}
+
+.board[data-phase='armed'] .board-bar {
+    clip-path: inset(0 100% 0 0);
+}
+
+.board[data-phase='playing'] .board-bar {
+    animation: draw-right 0.8s var(--ease-out) calc(var(--i) * 90ms) backwards;
+}
+
+@container (max-width: 440px) {
+    .board-row {
+        grid-template-columns: 14px 78px 1fr 26px;
+        gap: 10px;
+        padding: 0 10px;
+    }
+}
+
+/* Patched file ----------------------------------------------------------- */
+.patch-file {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+}
+
+.code {
+    min-height: calc(14 * 1.75em + 24px);
+    margin: 0;
+    padding: 12px 0;
+    overflow-x: auto;
+    border-radius: var(--r-md);
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-variant-ligatures: none;
+    line-height: 1.75;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+.code code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    font: inherit;
+}
+
+.code-line {
+    display: block;
+    padding: 0 16px 0 30px;
+    color: var(--ink-2);
+    white-space: pre;
+}
+
+.code-line.is-comment {
+    color: var(--ink-3);
+}
+
+.code-line.is-added {
+    position: relative;
+    background: color-mix(in srgb, var(--wire-green) 18%, transparent);
+    color: var(--ink);
+}
+
+.code-line.is-added::before {
+    content: '+';
+    position: absolute;
+    left: 12px;
+    color: var(--good);
+}
+
+.code-patch {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s var(--ease-out);
+}
+
+.code-patch > span {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.patch[data-active='true'] .code-patch {
+    grid-template-rows: 1fr;
+}
+
+@container (max-width: 440px) {
+    .patch-file {
+        font-size: 0.875rem;
+    }
+
+    .patch .figure-head {
+        column-gap: 8px;
+    }
+}
+
+/* Grades per class ------------------------------------------------------- */
+.grades-chart {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.grades-class {
+    display: grid;
+    gap: 2px;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.grades-bar {
+    position: relative;
+    display: grid;
+    align-items: end;
+    height: 170px;
+    margin-bottom: 8px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    overflow: hidden;
+}
+
+.grades-share {
+    display: grid;
+    align-items: end;
+    height: max(calc(var(--attended) * 1%), 2.4em);
+    padding: 8px 4px;
+    border-radius: var(--r-sm);
+    background: var(--blue);
+    color: var(--on-blue);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.is-missed .grades-share {
+    background: none;
+    color: var(--ink-3);
+    font-weight: 400;
+}
+
+.grades-name {
+    color: var(--ink-3);
+}
+
+.grades-mark {
+    display: grid;
+    overflow: hidden;
+    height: 1.4em;
+    font-variant-numeric: tabular-nums;
+}
+
+.grades-mark > span {
+    height: 1.4em;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.4s var(--ease-out) calc(var(--i) * 90ms);
+}
+
+.grades-mark > span:first-child {
+    color: var(--ink-3);
+    font-weight: 400;
+}
+
+.grades[data-fixed='true'] .grades-mark > span {
+    transform: translateY(-100%);
+}

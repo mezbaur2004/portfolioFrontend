@@ -1,16 +1,11 @@
 import React from 'react';
-import PageTopbar from '../components/main/pageTopbar.jsx';
 import ContactForm from '../components/main/contactForm.jsx';
-import Footer from '../components/main/footer.jsx';
+import Page from '../components/main/page.jsx';
 
 const ContactPage = () => (
-    <div className="page-shell">
-        <PageTopbar />
-        <main className="page-main">
-            <ContactForm />
-        </main>
-        <Footer />
-    </div>
+    <Page>
+        <ContactForm />
+    </Page>
 );
 
 export default ContactPage;

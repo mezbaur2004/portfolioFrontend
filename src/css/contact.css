@@ -1,103 +1,192 @@
-.contact-section > .container {
+.contact {
     position: relative;
-    z-index: 1;
-}
-
-.contact-card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: clamp(28px, 5vw, 72px);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    column-gap: 280px;
     align-items: start;
 }
 
-.contact-intro .section-head {
-    margin-bottom: 24px;
+.contact-intro .btn {
+    margin-top: 28px;
 }
 
-/* Destinations as a plain list with hairlines, not boxed tiles */
-.contact-links {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    border-top: 1px solid var(--border);
+/* A patch panel: one port per address, with its link light --------------- */
+.ports {
+    --panel: 26px;
+    position: relative;
+    padding-left: var(--panel);
 }
 
-.contact-link {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-width: 0;
-    padding: 16px 4px;
-    border-bottom: 1px solid var(--border);
-    transition: background-color 0.15s var(--ease);
+.ports::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--panel);
+    border-radius: 7px;
+    background: var(--panel-face);
 }
 
-.contact-link:hover {
-    background: var(--surface);
+.port {
+    position: relative;
 }
 
-.contact-link:active {
-    transform: scale(0.995);
-    transition-duration: 0.06s;
+.port + .port {
+    border-top: 1px solid var(--line);
 }
 
-.contact-link-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 36px;
+/* The opening */
+.port::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 18px);
+    left: calc(var(--panel) * -1);
+    width: 18px;
     height: 36px;
-    border: 1px solid var(--border);
-    border-radius: var(--r-md);
-    background: var(--surface);
-    color: var(--text-2);
-    font-size: 0.95rem;
+    border-radius: 0 3px 3px 0;
+    background: var(--socket);
 }
 
-.contact-link-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+/* The link light */
+.port::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 4px);
+    left: 20px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    transition: background-color 0.12s linear;
 }
 
-.contact-link-label {
-    color: var(--text-strong);
-    font-size: 0.95rem;
-    font-weight: 500;
+.port.is-linked::after {
+    background: var(--light-on);
+}
+
+.port-link {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: 78px;
+    padding: 12px 4px 12px 44px;
     line-height: 1.4;
 }
 
-.contact-link-url {
-    color: var(--text-3);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    line-height: 1.6;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.port-label {
+    font-size: 1.1875rem;
+    font-weight: 600;
 }
 
-.contact-link-go {
-    margin-left: auto;
-    color: var(--text-3);
-    font-size: 0.75rem;
-    transition: color 0.15s var(--ease), transform 0.15s var(--ease);
+.port-address {
+    grid-row: 2;
+    overflow-wrap: anywhere;
+    color: var(--ink-2);
 }
 
-.contact-link:hover .contact-link-go {
-    color: var(--text-strong);
+.port-link .icon {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    color: var(--ink-3);
+}
+
+.port-link:hover .icon {
+    color: var(--blue-ink);
     transform: translate(2px, -2px);
 }
 
-@media (max-width: 900px) {
-    .contact-card {
-        grid-template-columns: minmax(0, 1fr);
+/* The cable -------------------------------------------------------------- */
+.contact-cable {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+}
+
+.cable-jacket {
+    stroke: var(--blue);
+    stroke-width: 12px;
+}
+
+.cable-shine {
+    stroke: var(--blue-light);
+    stroke-width: 3px;
+    transform: translateY(-4.5px);
+}
+
+.plug-boot {
+    fill: var(--blue);
+}
+
+.plug-shine {
+    stroke: var(--blue-light);
+    stroke-width: 3px;
+}
+
+.plug-ridges {
+    stroke: color-mix(in srgb, var(--blue) 72%, #000);
+    stroke-width: 2px;
+}
+
+.plug-back {
+    fill: var(--plug-back);
+}
+
+.plug-white,
+.plug-wire,
+.plug-pin {
+    stroke-width: 2.3px;
+}
+
+.plug-white {
+    stroke: var(--wire-white);
+}
+
+.plug-pin {
+    stroke: var(--pin);
+}
+
+.plug-shell {
+    fill: rgba(255, 255, 255, 0.12);
+    stroke: var(--plug-edge);
+    stroke-width: 1.5px;
+}
+
+@media (max-width: 1100px) {
+    .contact {
+        column-gap: 200px;
     }
 }
 
-@media (max-width: 420px) {
-    .contact-link {
-        gap: 12px;
+@media (max-width: 900px) {
+    .contact {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 40px;
+    }
+
+    /* Room for the plug between the edge of the screen and the panel */
+    .ports {
+        margin-left: 58px;
+    }
+
+    .port::after {
+        left: 14px;
+    }
+
+    .port-link {
+        padding-left: 34px;
+    }
+}
+
+@media (max-width: 480px) {
+    .port-address {
+        font-size: 1rem;
+    }
+
+    .port-link .icon {
+        display: none;
     }
 }

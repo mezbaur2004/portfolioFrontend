@@ -26,29 +26,24 @@
   "socials": [
     {
       "label": "Email",
-      "url": "mailto:mezbaur2004@gmail.com",
-      "icon": "fa-solid fa-envelope"
+      "url": "mailto:mezbaur2004@gmail.com"
     },
     {
       "label": "WhatsApp",
       "url": "https://wa.me/8801539316169",
-      "display": "+880 1539-316169",
-      "icon": "fa-brands fa-whatsapp"
+      "display": "+880 1539-316169"
     },
     {
       "label": "LinkedIn",
-      "url": "https://linkedin.com/in/mezbaur",
-      "icon": "fab fa-linkedin"
+      "url": "https://linkedin.com/in/mezbaur"
     },
     {
       "label": "GitHub",
-      "url": "https://github.com/mezbaur2004",
-      "icon": "fab fa-github"
+      "url": "https://github.com/mezbaur2004"
     },
     {
       "label": "Facebook",
-      "url": "https://facebook.com/mezbaur2004",
-      "icon": "fa-brands fa-facebook"
+      "url": "https://facebook.com/mezbaur2004"
     }
   ]
 }

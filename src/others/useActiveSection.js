@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 
 // Tracks which section is currently under the header so the nav can highlight
 // it. Reads positions on scroll (rAF-throttled) rather than keeping an
-// observer per section, which keeps the "last one passed" rule simple.
+// observer per section, which keeps the "last one passed" rule simple. With no
+// ids (a page without these sections) it does nothing.
 const useActiveSection = (ids, offset = 140) => {
     const key = ids.join('|');
     const [active, setActive] = useState('');
 
     useEffect(() => {
+        if (!key) return undefined;
+
         let frame = 0;
 
         const measure = () => {

@@ -4,21 +4,21 @@
     "description": "Node.js and TypeScript middleware on Express and MongoDB, linking Shopify to SSLCommerz via the Shopify Admin API. Verifies every payment with the gateway and records it as a manual-payment order, avoiding Shopify's third-party transaction fee. Deployed with the live store and tested end to end against the SSLCommerz sandbox, ready for a live merchant account.",
     "link": "",
     "gitHubLink": "https://github.com/mezbaur2004/shopify-sslcommerz-middleware",
-    "image": ""
+    "figure": "paymentFlow"
   },
   {
     "title": "Zoom Attendance for Moodle",
     "description": "Moodle plugin that turns the session data the Zoom plugin already stores into per-class attendance for students and teachers: interval-union time clipped to each class, rosters frozen when a class ends, logged corrections, PHPUnit/Behat tests and CI on Moodle 4.1–5.0. Designed, reviewed and tested by me; implementation AI-assisted.",
     "link": "",
     "gitHubLink": "https://github.com/mezbaur2004/moodle-local_zoomattendance",
-    "image": ""
+    "figure": "attendance"
   },
   {
     "title": "Moodle Leaderboard",
     "description": "Moodle activity, built for Pedago Academy, that ranks students by points from grades they can already see, so it never reveals marks early: fewer points for late assignments, optional Zoom attendance points, group and anonymous modes, Moodle app support, and added automatically to every new course. Designed, reviewed and tested by me; implementation AI-assisted.",
     "link": "",
     "gitHubLink": "https://github.com/mezbaur2004/moodle-leaderboard",
-    "image": ""
+    "figure": "leaderboard"
   },
   {
     "title": "Jolly Learning Bangladesh",
@@ -32,7 +32,7 @@
     "description": "Moodle plugins that apply, verify and roll back patches to third-party plugins on a production site: dry runs, pristine backups, audit history and a CLI-first workflow. The first pack fixes the Zoom plugin's duration-based grading. Designed, reviewed and tested by me; implementation AI-assisted.",
     "link": "",
     "gitHubLink": "https://github.com/mezbaur2004/moodle-local-patchmanager",
-    "image": ""
+    "figure": "patchedFile"
   },
   {
     "title": "Smooth Dashboard for Moodle",
@@ -48,7 +48,7 @@
     "linkLabel": "Pull request",
     "gitHubLink": "https://github.com/jrchamp/moodle-mod_zoom/issues/728",
     "gitHubLabel": "Issue #728",
-    "image": ""
+    "figure": "occurrenceGrades"
   },
   {
     "title": "Fulkopi",

@@ -1,78 +1,69 @@
 .theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    height: 40px;
-    padding: 3px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--surface);
+    --cell: 34px;
+    --at: 0;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, var(--cell));
+    height: var(--cell);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+}
+
+/* Set by the script in the root layout, so without JavaScript there is no
+   choice to show. */
+:root:not([data-theme-pref]) .theme-toggle {
+    visibility: hidden;
+}
+
+/* The marker behind the chosen option */
+.theme-toggle::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(var(--cell) - 6px);
+    border-radius: 5px;
+    background: var(--bg);
+    transform: translateX(calc(var(--at) * var(--cell)));
+    transition: transform 0.28s var(--ease-out);
+}
+
+:root[data-theme-pref='dark'] .theme-toggle {
+    --at: 1;
+}
+
+:root[data-theme-pref='system'] .theme-toggle {
+    --at: 2;
 }
 
 .theme-option {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    height: 32px;
-    padding: 0 10px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 0;
     border: 0;
-    border-radius: var(--r-sm);
-    background: transparent;
-    color: var(--text-3);
-    font-family: inherit;
-    font-size: 0.82rem;
-    font-weight: 500;
-    line-height: 1;
+    border-radius: 5px;
+    background: none;
+    color: var(--ink-3);
     cursor: pointer;
-    transition: color 0.15s var(--ease), background-color 0.15s var(--ease), transform 0.15s var(--ease);
+    transition: color 0.18s var(--ease);
 }
 
-.theme-option i {
-    font-size: 0.78rem;
-}
-
-.theme-option:hover {
-    color: var(--text);
-}
-
-/* data-theme-pref is set on <html> by the inline theme script, so the stored
-   choice shows as selected before React hydrates and adds .is-active. */
-.theme-option.is-active,
+.theme-option:hover,
 :root[data-theme-pref='light'] .theme-option[data-option='light'],
 :root[data-theme-pref='dark'] .theme-option[data-option='dark'],
 :root[data-theme-pref='system'] .theme-option[data-option='system'] {
-    color: var(--text-strong);
-    background: var(--surface-2);
-    box-shadow: inset 0 0 0 1px var(--border-strong);
+    color: var(--ink);
 }
 
-.theme-option:active {
-    transform: scale(0.96);
-    transition-duration: 0.06s;
+.theme-option .icon {
+    width: 17px;
+    height: 17px;
 }
 
-.theme-option:focus-visible {
-    outline: 2px solid var(--brand);
-    outline-offset: 1px;
-}
-
-/* Icon-only below the desktop breakpoint; the button keeps its aria-label */
 @media (max-width: 900px) {
-    .theme-option-label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-    }
-
-    .theme-option {
-        min-width: 34px;
-        padding: 0 8px;
+    .theme-toggle {
+        --cell: 38px;
     }
 }
