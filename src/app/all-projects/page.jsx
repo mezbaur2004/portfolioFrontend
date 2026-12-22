@@ -1,6 +1,6 @@
 import AllProjects from '../../views/allProjects.jsx';
 
-export const metadata = { title: 'All projects' };
+export const metadata = { title: 'All projects', alternates: { canonical: '/all-projects' } };
 
 const Page = () => <AllProjects />;
 
