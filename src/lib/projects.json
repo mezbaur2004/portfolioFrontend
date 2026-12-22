@@ -39,7 +39,7 @@
     "description": "Moodle dashboard block, built for Pedago Academy, that shows students their day across all courses: the next Zoom class, work due soon, course progress and leaderboard places. Teachers see their classes and grading; parents get a read-only view of their children's dashboards. Designed, reviewed and tested by me; implementation AI-assisted.",
     "link": "",
     "gitHubLink": "https://github.com/mezbaur2004/moodle-smooth_dashboard",
-    "image": ""
+    "image": "/projects/smooth-dashboard.webp"
   },
   {
     "title": "Upstream fix for Moodle's Zoom plugin",
@@ -55,34 +55,34 @@
     "description": "Full-stack MERN store with Google OAuth and JWT authentication, role-based access control, an admin dashboard, and SSLCommerz checkout on a Docker-ready Express backend.",
     "link": "https://fulkopi-frontend.vercel.app/",
     "gitHubLink": "https://github.com/mezbaur2004/fulkopiBackend",
-    "image": "https://i.postimg.cc/qR2BCHP5/Screenshot-2025-10-23-212215.png"
+    "image": "/projects/fulkopi.webp"
   },
   {
     "title": "Inventory Management System",
     "description": "REST API and React/Redux dashboard for products, purchases, sales, returns, and expenses. A purchase, sale or return and its line items are written and deleted in one MongoDB transaction.",
     "link": "https://inventory-frontend-mezbaur.vercel.app/",
     "gitHubLink": "https://github.com/mezbaur2004/inventoryBackend",
-    "image": "https://i.postimg.cc/3JzYcVLp/Screenshot-2025-04-23-010518.png"
+    "image": "/projects/inventory.webp"
   },
   {
     "title": "Calisthenics-Guides (NextJS+TS+Tailwind)",
     "description": "Calisthenics workout and routine guide built with Next.js 16, TypeScript, and Tailwind CSS. Exercise pages, routines, and progressions are driven by type-safe data models and server-side rendering.",
     "link": "https://calisthenics-guide-flame.vercel.app",
     "gitHubLink": "https://github.com/mezbaur2004/calisthenics-guide",
-    "image": "https://i.postimg.cc/26KWkYMd/Screenshot-2025-11-16-144715.png"
+    "image": "/projects/calisthenics-guides.webp"
   },
   {
     "title": "Task Manager Website",
     "description": "Task management web application on the MERN stack — React and Redux on the frontend, Express.js and MongoDB on the backend — with user login and task CRUD operations.",
     "link": "https://mezbaur-tskmngr.vercel.app/Login",
     "gitHubLink": "https://github.com/mezbaur2004/taskManagerBackend",
-    "image": "https://i.postimg.cc/vB5Qrz79/Screenshot-2025-04-23-004517.png"
+    "image": "/projects/task-manager.webp"
   },
   {
     "title": "Portfolio Website",
     "description": "This site: a Next.js app with every page prerendered as static HTML, light and dark themes, and all content in static JSON files. The contact form sends mail through EmailJS, so there is no backend to run.",
     "link": "https://mezbaur.vercel.app/",
     "gitHubLink": "https://github.com/mezbaur2004/portfolioFrontend",
-    "image": "https://i.postimg.cc/QC2qBy59/Screenshot-2025-04-21-220657.png"
+    "image": "/projects/portfolio.webp"
   }
 ]
