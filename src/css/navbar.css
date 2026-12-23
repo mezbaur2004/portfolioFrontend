@@ -39,11 +39,38 @@
 }
 
 .brand-mark {
-    width: 30px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
     fill: none;
-    stroke-width: 2.6;
+    stroke: var(--blue-ink);
+    stroke-width: 1.8;
     stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.brand-mark rect {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1;
+}
+
+/* The brackets open once around the slash */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .brand:hover .brand-open {
+        animation: brand-part 0.4s var(--ease);
+        --part: -2px;
+    }
+
+    .brand:hover .brand-close {
+        animation: brand-part 0.4s var(--ease);
+        --part: 2px;
+    }
+}
+
+@keyframes brand-part {
+    50% {
+        transform: translateX(var(--part));
+    }
 }
 
 /* Section links ---------------------------------------------------------- */
