@@ -4,9 +4,9 @@ import React, { useState } from 'react';
 import { usePlayOnce } from '../../others/motion.js';
 import Segmented from './segmented.jsx';
 
-// A weekly class worth 10 marks, held four times. With the fix every
-// occurrence is graded by the share of it attended, and the activity's grade
-// and maximum grow with each one.
+// A weekly class worth 10 marks, held four times. Before the fix only
+// the first class gives marks. With it every occurrence is graded by the share
+// of it attended, and the activity's grade and maximum grow with each one.
 const WORTH = 10;
 const classes = [
     { name: 'Week 1', attended: 100 },
@@ -52,8 +52,9 @@ const OccurrenceGrades = () => {
                         </span>
                         <span className="grades-name">{name}</span>
                         <span className="grades-mark">
-                            <span aria-hidden={fixed}>No grade</span>
-                            <span aria-hidden={!fixed}>{grades[index]} of {WORTH}</span>
+                            {/* The first class has the same mark in both versions */}
+                            {index > 0 && <span aria-hidden={fixed}>No marks</span>}
+                            <span aria-hidden={index > 0 && !fixed}>{grades[index]} of {WORTH}</span>
                         </span>
                     </li>
                 ))}
@@ -64,7 +65,7 @@ const OccurrenceGrades = () => {
                     {fixed ? (
                         <><strong className="is-good">{total} of {classes.length * WORTH}.</strong> Each class adds its own grade.</>
                     ) : (
-                        <><strong className="is-warn">No grade.</strong> Attendance is recorded but never graded.</>
+                        <><strong className="is-warn">{grades[0]} of {WORTH}.</strong> Only the first class counts.</>
                     )}
                 </span>
             </figcaption>

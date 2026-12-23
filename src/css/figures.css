@@ -682,13 +682,24 @@
     transition: transform 0.4s var(--ease-out) calc(var(--i) * 90ms);
 }
 
-.grades-mark > span:first-child {
+.grades-mark > span:first-child:not(:only-child) {
     color: var(--ink-3);
     font-weight: 400;
 }
 
-.grades[data-fixed='true']:not([data-phase='armed']) .grades-mark > span {
+.grades[data-fixed='true']:not([data-phase='armed']) .grades-mark > span:not(:only-child) {
     transform: translateY(-100%);
+}
+
+/* "No marks" fits its column on the narrowest phones */
+@container (max-width: 300px) {
+    .grades-chart {
+        gap: 8px;
+    }
+
+    .grades-mark {
+        font-size: 5.4cqi;
+    }
 }
 
 /* Check-in terminal: a console window, the same in both themes ------------ */
