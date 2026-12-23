@@ -7,6 +7,7 @@
     "description": "In-house software engineer working on the Linux servers, backend integrations and production websites, including the Moodle LMS.",
     "highlights": [
       "Launched the Jolly Learning Bangladesh store on Shopify, now live and taking orders: store setup, Liquid theme customization, product configuration, and SEO.",
+      "Migrated the production Moodle LMS from 5.0 to 5.3 with Docker, including a rollback path.",
       "Designed a student dashboard and a course leaderboard for the academy's Moodle LMS.",
       "Keep the production sites online on the Linux servers I run: deployments, Nginx, PHP-FPM, SSL/TLS, backups, and monitoring.",
       "Look after the Moodle LMS and the WordPress/WooCommerce site in production, from plugin evaluation and feature work to debugging through logs and SQL.",
