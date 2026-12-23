@@ -1,5 +1,5 @@
-// Web links open in a new tab; mailto: and other schemes open in place.
-export const externalProps = (url) => (/^https?:\/\//.test(url)
+// Web links and PDFs open in a new tab; mailto: and other schemes open in place.
+export const externalProps = (url) => (/^https?:\/\/|\.pdf$/.test(url)
     ? { target: '_blank', rel: 'noopener noreferrer' }
     : {});
 

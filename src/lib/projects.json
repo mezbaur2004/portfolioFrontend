@@ -26,8 +26,8 @@
   },
   {
     "title": "Upstream fix for Moodle's Zoom plugin",
-    "summary": "Moodle's Zoom plugin records attendance for recurring meetings but never grades it. I reported it and opened a pull request that grades each class in the series; it is in review.",
-    "description": "I reported that Moodle's Zoom plugin records attendance for recurring meetings but never grades it, and proposed a fix. After discussing it with the maintainer, I opened a focused pull request that grades each class in the series. It passes the project's automated tests and is in review.",
+    "summary": "In a recurring meeting, Moodle's Zoom plugin gives marks for the first class only; later classes get nothing. I reported it and opened a pull request that grades every class and adds up the total; it is in review.",
+    "description": "In a recurring meeting, Moodle's Zoom plugin gives marks for the first class only; later classes get nothing. I reported it and proposed a fix. After discussing it with the maintainer, I opened a focused pull request that grades every class and adds up the total. It passes the project's automated tests and is in review.",
     "link": "https://github.com/jrchamp/moodle-mod_zoom/pull/730",
     "linkLabel": "Pull request",
     "gitHubLink": "https://github.com/jrchamp/moodle-mod_zoom/issues/728",
