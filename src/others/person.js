@@ -16,7 +16,7 @@ const person = {
     image: new URL(profile.photo, SITE_URL).href,
     jobTitle: profile.role,
     worksFor: job && { '@type': 'Organization', name: job.company.split(', ')[0] },
-    alumniOf: education.map(({ school }) => ({ '@type': 'EducationalOrganization', name: school })),
+    alumniOf: education.map(({ school }) => ({ '@type': 'EducationalOrganization', name: school.split(', ')[0] })),
     address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: country },
     knowsAbout: profile.techStack,
     sameAs: profile.socials
