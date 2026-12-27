@@ -5,6 +5,37 @@
         margin: 16mm;
     }
 
+    /* The CV prints as the sheets it is, to the edge of the paper */
+    @page cv {
+        margin: 0;
+    }
+
+    .cv {
+        display: block;
+        padding: 0;
+    }
+
+    .cv-head {
+        display: none;
+    }
+
+    .cv-pages {
+        page: cv;
+        display: block;
+        margin: 0;
+    }
+
+    .cv-pages img {
+        max-height: 100vh;
+        border: 0;
+        object-fit: contain;
+        break-inside: avoid;
+    }
+
+    .cv-pages img + img {
+        break-before: page;
+    }
+
     :root {
         --gutter: 0px;
         --section-gap: 44px;

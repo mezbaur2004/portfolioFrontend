@@ -1,0 +1,68 @@
+/* The buttons stay beside the pages, which are as wide as a sheet of paper at
+   full size. */
+.cv {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 816px);
+    gap: 28px 48px;
+    align-items: start;
+    padding-top: clamp(40px, 5vw, 72px);
+}
+
+.cv-head {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+}
+
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: 24px;
+}
+
+.cv-pages {
+    display: grid;
+    gap: 24px;
+}
+
+.cv-pages img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+}
+
+@media (max-width: 1100px) {
+    .cv {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cv-head {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px 32px;
+    }
+
+    .cv-actions {
+        margin-top: 0;
+    }
+}
+
+/* On a phone the pages use the whole screen; they have margins of their own */
+@media (max-width: 600px) {
+    .cv-pages {
+        gap: 12px;
+        margin-inline: calc(-1 * var(--gutter));
+    }
+
+    .cv-pages img {
+        border-inline: 0;
+        border-radius: 0;
+    }
+}
