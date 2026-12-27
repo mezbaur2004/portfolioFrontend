@@ -4,6 +4,7 @@
   "location": "Dhaka, Bangladesh",
   "photo": "/rafi.webp",
   "cvLink": "/Mezbaur-Are-Rafi-CV.pdf",
+  "cvPages": ["/cv-page-1.webp", "/cv-page-2.webp"],
   "headline": {
     "text": "Linux servers, backend services and the integrations between them.",
     "accent": "integrations"

@@ -301,7 +301,7 @@ button {
     transform: translateX(3px);
 }
 
-:is(.link, .btn, .nav-link, .nav-mobile-link):hover .icon-arrow-up-right {
+:is(.link, .btn):hover .icon-arrow-up-right {
     transform: translate(2px, -2px);
 }
 

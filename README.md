@@ -15,7 +15,7 @@ Next.js 16 · React 19 · plain CSS (light and dark themes) · EmailJS · Vercel
 
 | File | Content |
 |---|---|
-| `src/lib/profile.json` | name, role, photo, CV link, intro, the proof line under it, About text (`summary`), social links |
+| `src/lib/profile.json` | name, role, photo, the CV's PDF and pictures, intro, the proof line under it, About text (`summary`), social links |
 | `src/lib/experience.json` | work history |
 | `src/lib/education.json` | education |
 | `src/lib/projects.json` | projects; the first five appear on the home page |
@@ -33,6 +33,11 @@ A project shows one of two things next to its text:
 
 A project with neither shows its text alone.
 
+The CV is `public/Mezbaur-Are-Rafi-CV.pdf`. `/cv` shows pictures of its pages, because some browsers
+download a PDF instead of showing it. A new CV needs new pictures too, listed under `cvPages` in
+`profile.json`: `pdftoppm -r 200 -png public/Mezbaur-Are-Rafi-CV.pdf page`, then each page saved as a
+lossless WebP in `public/`.
+
 ## Running locally
 
 ```bash
@@ -43,6 +48,6 @@ npm start        # serve the production build
 npm run lint     # check the code with ESLint
 ```
 
-Routes live in `src/app/` (`/`, `/all-projects`, `/contact`) and render the page components
+Routes live in `src/app/` (`/`, `/all-projects`, `/contact`, `/cv`) and render the page components
 in `src/views/`. Stylesheets are imported once, in order, by `src/app/layout.jsx`. The site's
 address, used by its metadata, `sitemap.xml` and `robots.txt`, is in `src/others/site.js`.

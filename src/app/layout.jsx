@@ -14,6 +14,7 @@ import '../css/skills.css';
 import '../css/about.css';
 import '../css/contact.css';
 import '../css/contact-form.css';
+import '../css/cv.css';
 import '../css/footer.css';
 import '../css/notFound.css';
 import '../css/print.css';

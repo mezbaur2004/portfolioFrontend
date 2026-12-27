@@ -3,15 +3,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import profile from '../../lib/profile.json';
-import { externalProps } from '../../others/links.js';
 import useActiveSection from '../../others/useActiveSection.js';
 import BrandMark from './brandMark.jsx';
-import Icon from './icon.jsx';
 import ThemeToggle from './themeToggle.jsx';
 
 // Same order as the sections on the home page.
-const links = [
+const sections = [
     { id: 'projects', label: 'Projects' },
     { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills' },
@@ -19,11 +16,14 @@ const links = [
     { id: 'contact', label: 'Contact' },
 ];
 
+// The menu: the sections, then the CV, which is a page of its own.
+const links = [...sections, { id: 'cv', label: 'CV', href: '/cv' }];
+
 // 'top' is the hero: no link is marked while it is what you see.
-const sectionIds = ['top', ...links.map((link) => link.id)];
+const sectionIds = ['top', ...sections.map((section) => section.id)];
 
 // The link each of the other pages belongs to
-const pages = { '/all-projects': 'projects', '/contact': 'contact' };
+const pages = { '/all-projects': 'projects', '/contact': 'contact', '/cv': 'cv' };
 
 // One header for every page, rendered by the root layout so it stays in place
 // between them. On the home page the links scroll to a section and follow the
@@ -71,12 +71,12 @@ const Navbar = () => {
     const renderLinks = (className) => links.map((link) => (
         <Link
             key={link.id}
-            href={isHome ? `#${link.id}` : `/#${link.id}`}
+            href={link.href ?? (isHome ? `#${link.id}` : `/#${link.id}`)}
             className={className}
             aria-current={active === link.id ? (isHome ? 'location' : 'page') : undefined}
             onClick={() => {
                 setOpen(false);
-                follow(link.id);
+                if (!link.href) follow(link.id);
             }}
         >
             {link.label}
@@ -94,9 +94,6 @@ const Navbar = () => {
 
                 <nav className="nav-desktop" aria-label="Main">
                     {renderLinks('nav-link')}
-                    <a className="nav-link nav-cv" href={profile.cvLink} {...externalProps(profile.cvLink)}>
-                        CV <Icon name="arrow-up-right" />
-                    </a>
                 </nav>
 
                 <div className="header-actions">
@@ -120,14 +117,6 @@ const Navbar = () => {
             <div className="nav-mobile" id="mobile-nav" inert={!open}>
                 <nav className="container nav-mobile-inner" aria-label="Main">
                     {renderLinks('nav-mobile-link')}
-                    <a
-                        className="nav-mobile-link"
-                        href={profile.cvLink}
-                        {...externalProps(profile.cvLink)}
-                        onClick={() => setOpen(false)}
-                    >
-                        CV <Icon name="arrow-up-right" />
-                    </a>
                 </nav>
             </div>
         </header>

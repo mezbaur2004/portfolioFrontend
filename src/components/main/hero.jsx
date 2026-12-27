@@ -94,9 +94,7 @@ const Hero = () => (
                 <div className="hero-actions">
                     <div className="hero-buttons">
                         <Link href="/contact" className="btn btn-primary">Get in touch</Link>
-                        <a className="btn btn-quiet" href={profile.cvLink} {...externalProps(profile.cvLink)}>
-                            View CV
-                        </a>
+                        <Link href="/cv" className="btn btn-quiet">View CV</Link>
                     </div>
                     <div className="hero-links">
                         {quickLinks.map((social) => (
